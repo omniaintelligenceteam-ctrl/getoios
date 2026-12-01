@@ -15,7 +15,7 @@ export function ScrollRevealInit() {
     // Small delay to let initial page animations settle
     const timeout = setTimeout(() => {
       // Add subtle parallax to all sections
-      const sections = document.querySelectorAll('section')
+      const sections = document.querySelectorAll('section:not([data-family-book] section)')
       sections.forEach((section) => {
         gsap.fromTo(
           section,
