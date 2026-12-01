@@ -33,58 +33,6 @@ test('a phone visitor can see the family book offer and start it in Messenger', 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })
 
-test('the Whitaker excerpt turns through twenty printed pages and back on a phone', async ({ page }) => {
-  const folios = [1, 6, 7, 19, 20, 21, 24, 32, 33, 34, 35, 36, 37, 38, 40, 41, 62, 65, 79, 80]
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  const loaded = new Set<string>()
-  page.on('request', request => {
-    const url = decodeURIComponent(request.url())
-    if (url.includes('/family-book/whitaker/')) loaded.add(url)
-  })
-  await page.goto('/family-book')
-  await page.getByRole('link', { name: 'See a sample book' }).click()
-  const sample = page.locator('#sample')
-  const track = sample.getByRole('list', { name: 'Sample book pages' })
-  const next = sample.getByRole('button', { name: 'Next page' })
-  const prev = sample.getByRole('button', { name: 'Previous page' })
-  const count = sample.getByRole('status')
-  expect([...loaded].some(url => url.includes('/80.webp'))).toBe(false)
-  await expect(prev).toBeDisabled()
-  const pages = track.getByRole('listitem')
-  await expect(pages).toHaveCount(folios.length)
-  for (const [index, folio] of folios.entries()) {
-    if (index) await next.click()
-    await expect(count).toHaveText(`Page ${index + 1} of 20`)
-    const img = pages.nth(index).getByRole('img')
-    expect(new URL(await img.getAttribute('src') || '', page.url()).searchParams.get('url')).toBe(
-      `/family-book/whitaker/${folio}.webp`
-    )
-    await expect(img).toBeInViewport({ ratio: 0.95 })
-    await expect.poll(() => img.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-  }
-  await expect(next).toBeDisabled()
-  await track.focus()
-  for (let i = folios.length - 1; i > 0; i--) {
-    await track.press('ArrowLeft')
-    await expect(count).toHaveText(`Page ${i} of 20`)
-    await expect(pages.nth(i - 1)).toBeInViewport({ ratio: 0.95 })
-  }
-  await expect(prev).toBeDisabled()
-  await track.press('ArrowRight')
-  await expect(count).toHaveText('Page 2 of 20')
-  await prev.click()
-  const zoom = sample.getByRole('button', { name: 'Enlarge page' })
-  await zoom.click()
-  const dialog = sample.getByRole('dialog')
-  await expect(dialog).toBeVisible()
-  expect(await dialog.getByRole('img').evaluate(img => img.clientWidth)).toBeGreaterThan(900)
-  await page.keyboard.press('Escape')
-  await expect(dialog).toBeHidden()
-  await expect(zoom).toBeFocused()
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
-})
-
 test('company copy including closed answers, labels and metadata uses the house voice', async ({ page }) => {
   await page.goto('/family-book')
   const campaign = page.locator('[data-family-book]')
@@ -104,25 +52,132 @@ test('company copy including closed answers, labels and metadata uses the house 
     await expect(link).toHaveAttribute('href', 'https://m.me/116693988919928')
 })
 
-test.describe('touch reader', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 655 }, reducedMotion: 'reduce' })
+const folios = [1, 6, 7, 19, 20, 21, 24, 32, 33, 34, 35, 36, 37, 38, 40, 41, 62, 65, 79, 80]
+const imagePath = (folio: number) => `/family-book/whitaker/${folio}.webp`
 
-  test('a horizontal swipe turns one page and keeps the page and controls inside a narrow phone', async ({ page }) => {
+test('the wall lays out all approved folios and lifts hover and keyboard focus without clipping or moving its neighbors', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/family-book#sample')
+  const wall = page.getByRole('list', { name: 'Sample book pages' })
+  const items = wall.getByRole('listitem')
+  const links = wall.getByRole('link')
+  await expect(links).toHaveCount(20)
+  expect(await links.evaluateAll(nodes => nodes.map(n => n.getAttribute('href')))).toEqual(folios.map(imagePath))
+  const thumbs = wall.locator('img[loading="lazy"]')
+  await expect(thumbs).toHaveCount(20)
+  expect(await thumbs.evaluateAll(nodes => nodes.map(n => n.getAttribute('src')))).toEqual(
+    folios.map(folio => `/family-book/whitaker/thumbs/${folio}.webp`)
+  )
+  const geometry = () => items.evaluateAll(nodes => nodes.map(n => [n.offsetLeft, n.offsetTop, n.offsetWidth, n.offsetHeight]))
+  const before = await geometry()
+  expect(before[1][1]).toBe(before[0][1])
+  expect(before[4][1]).toBeGreaterThan(before[0][1])
+  for (const index of [0, 2, 3, 19]) {
+    const link = links.nth(index)
+    await link.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    const width = before[index][2]
+    await link.hover()
+    await expect.poll(() => link.evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(width * 1.10)
+    expect(await link.evaluate(el => {
+      const r = el.getBoundingClientRect()
+      return [r.left + 2, r.right - 2].every(x =>
+        [r.top + 2, r.bottom - 2].every(y => el.contains(document.elementFromPoint(x, y))))
+    })).toBe(true)
+    expect(await geometry()).toEqual(before)
+  }
+  await page.mouse.move(0, 0)
+  await links.nth(5).focus()
+  await page.keyboard.press('Tab')
+  await expect(links.nth(6)).toBeFocused()
+  await expect.poll(() => links.nth(6).evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(before[6][2] * 1.10)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await links.nth(6).evaluate(el => getComputedStyle(el).transform)).toBe('none')
+})
+
+test('desktop lightbox fits the selected folio, contains focus and reads the full excerpt in order', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/family-book#sample')
+  const links = page.getByRole('list', { name: 'Sample book pages' }).getByRole('link')
+  const origin = links.nth(5)
+  await origin.click()
+  const dialog = page.getByRole('dialog')
+  const image = dialog.getByRole('img')
+  const close = dialog.getByRole('button', { name: 'Close', exact: true })
+  const previous = dialog.getByRole('button', { name: 'Previous page' })
+  const next = dialog.getByRole('button', { name: 'Next page' })
+  const verify = async (i: number) => {
+    await expect(image).toHaveAttribute('src', imagePath(folios[i]))
+    await expect(dialog.getByRole('status')).toContainText(`Page ${i + 1} of 20`)
+    await expect.poll(() => image.evaluate(n => (n as HTMLImageElement).naturalWidth)).toBe(1600)
+  }
+  await verify(5)
+  const box = (await dialog.boundingBox())!
+  expect(box.width / 1440).toBeGreaterThan(0.69)
+  expect(box.width / 1440).toBeLessThan(0.85)
+  expect(box.height / 900).toBeGreaterThan(0.69)
+  expect(box.height / 900).toBeLessThan(0.85)
+  const sheet = (await image.boundingBox())!
+  expect(Math.abs(sheet.width - sheet.height)).toBeLessThan(2)
+  await expect(image).toBeInViewport({ ratio: 0.99 })
+  for (const key of ['Shift+Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Tab']) {
+    await page.keyboard.press(key)
+    expect(await dialog.evaluate(el => el.contains(document.activeElement))).toBe(true)
+  }
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(origin).toBeFocused()
+  await links.first().focus()
+  await page.keyboard.press('Enter')
+  await expect(previous).toBeDisabled()
+  for (let i = 0; i < folios.length; i++) {
+    if (i) await next.click()
+    await verify(i)
+  }
+  await expect(next).toBeDisabled()
+  for (let i = folios.length - 2; i >= 0; i--) {
+    await page.keyboard.press('ArrowLeft')
+    await verify(i)
+  }
+  await expect(previous).toBeDisabled()
+  await close.click()
+  await expect(links.first()).toBeFocused()
+})
+
+test.describe('phone wall', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+
+  test('tap opens the selected printed page, swipe turns it, zoom reads it and close returns to its thumbnail', async ({ page }) => {
     await page.goto('/family-book#sample')
-    const track = page.getByRole('list', { name: 'Sample book pages' })
-    await track.scrollIntoViewIfNeeded()
-    const bounds = await track.boundingBox()
-    expect(bounds).toBeTruthy()
-    const { x, y, width, height } = bounds!
+    const links = page.getByRole('list', { name: 'Sample book pages' }).getByRole('link')
+    const origin = links.nth(14)
+    const first = (await links.first().boundingBox())!
+    expect(first.width).toBeLessThan(195)
+    expect((await links.nth(2).boundingBox())!.y).toBeGreaterThan(first.y)
+    await origin.tap()
+    const dialog = page.getByRole('dialog')
+    const image = dialog.getByRole('img')
+    await expect(image).toHaveAttribute('src', imagePath(40))
+    const box = (await dialog.boundingBox())!
+    expect(box.width / 390).toBeGreaterThan(0.94)
+    expect(box.height / 844).toBeGreaterThan(0.9)
+    const { x, y, width, height } = (await image.boundingBox())!
+    expect(width).toBeGreaterThan(366)
+    expect(Math.abs(width - height)).toBeLessThan(2)
     const touch = await page.context().newCDPSession(page)
-    const point = (portion: number) => [{ x: x + width * portion, y: y + height / 2 }]
-    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(0.82) })
-    for (const portion of [0.72, 0.60, 0.47, 0.32, 0.18])
-      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(portion) })
-    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-    await expect(page.getByRole('status')).toHaveText('Page 2 of 20')
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
-    expect(height).toBeLessThan(655)
-    await expect(page.getByRole('button', { name: 'Enlarge page' })).toBeInViewport()
+    await touch.send('Input.synthesizeScrollGesture', {
+      x: x + width * 0.82, y: y + height / 2, xDistance: -width * 0.65, yDistance: 0,
+      gestureSourceType: 'touch', preventFling: true, speed: 580,
+    })
+    await expect(image).toHaveAttribute('src', imagePath(41))
+    await dialog.getByRole('button', { name: 'Zoom in' }).tap()
+    await expect(dialog.getByRole('button', { name: 'Fit page' })).toBeVisible()
+    await expect.poll(() => image.evaluate(el => el.clientWidth)).toBeGreaterThan(900)
+    await dialog.getByRole('button', { name: 'Close', exact: true }).tap()
+    await expect(origin).toBeFocused()
+    await origin.press('Enter')
+    await expect(image).toHaveAttribute('src', imagePath(40))
+    await page.keyboard.press('Escape')
+    await expect(origin).toBeFocused()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
   })
 })

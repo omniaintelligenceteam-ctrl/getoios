@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ComponentPropsWithoutRef } from 'react'
 import styles from './family-book.module.css'
 
 const reducedMotion = '(prefers-reduced-motion: reduce)'
@@ -144,71 +144,97 @@ export function MontyReveal() {
 type SamplePage = { folio: number; alt: string }
 
 export function BookPreview({ pages }: { pages: SamplePage[] }) {
-  const trackRef = useRef<HTMLOListElement>(null)
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const [index, setIndex] = useState(0)
-  const [enlarged, setEnlarged] = useState(false)
-  const current = pages[index]
-  const imagePath = (folio: number) => `${assetPath}whitaker/${folio}.webp`
+  const dialog = useRef<HTMLDialogElement>(null)
+  const opener = useRef<HTMLAnchorElement>(null)
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+  const [index, setIndex] = useState<number | null>(null)
+  const [zoomed, setZoomed] = useState(false)
+  const current = index === null ? null : pages[index]
+  const directory = `${assetPath}whitaker/`
 
-  useEffect(() => {
-    trackRef.current?.setAttribute('data-enhanced', '')
-  }, [])
-
-  function go(direction: number) {
-    const track = trackRef.current
-    if (!track || !track.clientWidth) return
-    const from = Math.round(track.scrollLeft / track.clientWidth)
-    const target = Math.max(0, Math.min(pages.length - 1, from + direction))
-    track.scrollTo({ left: target * track.clientWidth, behavior: 'instant' })
+  function turn(step: number) {
+    if (index === null || !pages[index + step]) return
+    setZoomed(false)
+    setIndex(index + step)
   }
 
-  function openPage() {
-    setEnlarged(true)
-    dialogRef.current?.showModal()
+  function handleKeys(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.altKey || event.metaKey || event.ctrlKey) return
+    if (event.key === 'Tab') {
+      const stops = event.currentTarget.querySelectorAll<HTMLElement>('button, [tabindex="0"]')
+      const first = stops[0]
+      const last = stops[stops.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    } else if (!zoomed && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+      event.preventDefault()
+      turn(event.key === 'ArrowLeft' ? -1 : 1)
+    }
   }
 
   return (
-    <div className={styles.preview}>
-      <ol
-        aria-label="Sample book pages"
-        className={styles.pages}
-        data-lenis-prevent
-        onScroll={({ currentTarget: track }) => {
-          const position = Math.round(track.scrollLeft / track.clientWidth)
-          setIndex(Math.max(0, Math.min(pages.length - 1, position)))
-        }}
-        onKeyDown={event => {
-          if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
-          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-          event.preventDefault()
-          go(event.key === 'ArrowLeft' ? -1 : 1)
-        }}
-        ref={trackRef}
-        role="list"
-        tabIndex={0}
-      >
-        {pages.map(({ folio, alt }) => (
-          <li key={folio} className={styles.bookPage}>
-            <Image src={imagePath(folio)} alt={alt} width={1600} height={1600} sizes="(max-width: 704px) calc(100vw - 40px), 664px" loading="lazy" />
+    <>
+      <ol className={styles.pageWall} aria-label="Sample book pages" role="list">
+        {pages.map(({ folio, alt }, position) => (
+          <li key={folio}>
+            <a className={styles.thumbnail} href={`${directory}${folio}.webp`} aria-haspopup="dialog"
+              onClick={event => {
+                if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !dialog.current) return
+                event.preventDefault()
+                opener.current = event.currentTarget
+                setIndex(position)
+                dialog.current.showModal()
+              }}>
+              <Image src={`${directory}thumbs/${folio}.webp`} alt={alt} width={512} height={512} unoptimized loading="lazy" />
+              <span>Printed page {folio}</span>
+            </a>
           </li>
         ))}
       </ol>
-      <div className={styles.previewControls}>
-        <button type="button" aria-label="Previous page" disabled={index === 0} onClick={() => go(-1)}>←</button>
-        <span role="status" aria-atomic="true">Page {index + 1} of {pages.length}</span>
-        <button type="button" aria-label="Next page" disabled={index === pages.length - 1} onClick={() => go(1)}>→</button>
-        <button type="button" className={styles.enlarge} onClick={openPage}>Enlarge page</button>
-      </div>
-      <dialog className={styles.zoom} ref={dialogRef} onClose={() => setEnlarged(false)} aria-labelledby="zoom-title">
-        <div className={styles.zoomBar}>
-          <strong id="zoom-title">Page {index + 1} of {pages.length}</strong>
-          <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
+
+      <dialog className={styles.lightbox} ref={dialog} aria-label="Sample book reader"
+        data-lenis-prevent onKeyDown={handleKeys} onClose={() => {
+          setIndex(null)
+          setZoomed(false)
+          touchStart.current = null
+          opener.current?.focus({ preventScroll: true })
+        }}>
+        <div className={styles.readerHeader}>
+          <span>The Jukebox and the Porch Light</span>
+          <button type="button" onClick={() => dialog.current?.close()}>Close</button>
         </div>
-        {enlarged && <div key={current.folio} className={styles.zoomSheet} role="region" aria-label="Enlarged page, scroll to explore" data-lenis-prevent tabIndex={0}>
-          <Image src={imagePath(current.folio)} alt={current.alt} width={1600} height={1600} unoptimized loading="eager" />
-        </div>}
+        {current && index !== null && <>
+          <div className={styles.readerSheet} data-zoomed={zoomed}
+            role="region" aria-label="Book page" tabIndex={zoomed ? 0 : -1}
+            onTouchStart={event => {
+              const touch = event.touches[0]
+              touchStart.current = !zoomed && event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+            }}
+            onTouchCancel={() => { touchStart.current = null }}
+            onTouchEnd={event => {
+              const start = touchStart.current
+              touchStart.current = null
+              if (!start || event.touches.length || zoomed) return
+              const touch = event.changedTouches[0]
+              const dx = touch.clientX - start.x
+              const dy = touch.clientY - start.y
+              if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.4) turn(dx < 0 ? 1 : -1)
+            }}>
+            <Image src={`${directory}${current.folio}.webp`} alt={current.alt} width={1600} height={1600} unoptimized loading="eager" />
+          </div>
+          <div className={styles.readerControls}>
+            <button type="button" aria-label="Previous page" aria-disabled={index === 0} onClick={() => turn(-1)}>←</button>
+            <span role="status" aria-atomic="true">Page {index + 1} of {pages.length}<small>Printed page {current.folio}</small></span>
+            <button type="button" aria-label="Next page" aria-disabled={index === pages.length - 1} onClick={() => turn(1)}>→</button>
+            <button type="button" onClick={() => setZoomed(!zoomed)}>{zoomed ? 'Fit page' : 'Zoom in'}</button>
+          </div>
+        </>}
       </dialog>
-    </div>
+    </>
   )
 }
