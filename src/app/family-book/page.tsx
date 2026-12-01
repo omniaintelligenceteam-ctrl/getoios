@@ -12,7 +12,7 @@ const playfair = Playfair_Display({
 })
 
 const title = 'A family history book of your own'
-const description = 'Full family history research, a custom e-book and a song written for your family. $444. If you don’t love it, you don’t pay.'
+const description = 'We research your family history and turn it into a custom e-book and a song for $444. If you don’t love it, you don’t pay.'
 const poster = '/family-book/reel-poster.webp'
 const messenger = 'https://m.me/116693988919928'
 
@@ -32,29 +32,42 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description, images: [poster] },
 }
 
-const chapters = [
-  { file: '02-cover.jpg', alt: 'The Jukebox and the Porch Light cover, with a town and its porch lights reflected in the water.' },
-  { file: '03-monty.jpg', alt: 'Her name was Monty, a spread pairing her story with a painting of a shop and a jukebox.' },
-  { file: '04-elgie.jpg', alt: 'Elgie does not quit, a spread that pairs dollar amounts from the record with a painting of a truck and shop.' },
-  { file: '05-shop.jpg', alt: 'A shop with music in it, a spread showing the shop interior and a document recording the business.' },
-  { file: '06-seek.jpg', alt: 'An illustrated panoramic spread of the town and its storefronts.' },
-  { file: '07-questions.jpg', alt: 'Two pages of questions for the next family dinner and clues still to look for.' },
-  { file: '08-back.jpg', alt: 'The back cover shows a lit porch lantern and the words Somebody always left a light on.' },
+const samplePages = [
+  { folio: 1, alt: 'The Jukebox and the Porch Light. Cover of the Whitaker and Lane family book.' },
+  { folio: 6, alt: 'Painting of a boy fishing and a girl reading on opposite sides of a Kentucky river.' },
+  { folio: 7, alt: 'Two kids, one state. The 1950 census places Bobby in Paducah and Irene in Ashland, about 340 miles apart.' },
+  { folio: 19, alt: 'Dot staples a check and a note together at the counter in this painting.' },
+  { folio: 20, alt: 'A courtroom painting shows light passing through matching staple holes in the two papers.' },
+  { folio: 21, alt: 'Two little holes. A quotation from the 1949 Kentucky court opinion explains how the staple holes supported Dot’s testimony.' },
+  { folio: 24, alt: 'Arlie does not quit. The book compares his later claim for $26,000 with the court award of $459.43.' },
+  { folio: 32, alt: 'Part Two, The Porch Light. Evening settles over the hills where the Lane side of the story begins.' },
+  { folio: 33, alt: 'A rocking chair and a quilt on the porch of a lamplit house.' },
+  { folio: 34, alt: 'A boy watches a train cross the Nebraska prairie at sunrise.' },
+  { folio: 35, alt: 'The boy from Nebraska. Census evidence puts Arthur’s birthplace in Nebraska. How he reached Kentucky is still an open question.' },
+  { folio: 36, alt: 'Olive Hill, 1933. Irene is born in the hills of Carter County during the Depression.' },
+  { folio: 37, alt: 'A child on the porch looks in at her mother and the new baby.' },
+  { folio: 38, alt: 'Five children and their parents share supper by the light of a hanging lamp.' },
+  { folio: 40, alt: 'Forty and forty-eight. Census entries record Arthur’s forty hours at the mill and Velma’s forty-eight as a nurse’s aide.' },
+  { folio: 41, alt: 'An imagined morning in Ashland as a mill worker and a nurse set out for their shifts.' },
+  { folio: 62, alt: 'The extended family shares a meal under trees strung with lights.' },
+  { folio: 65, alt: 'Two empty rocking chairs on the porch. The lamp is still lit.' },
+  { folio: 79, alt: 'Now you. A blank keepsake page invites the reader to write down a nickname, a relative and a story to save.' },
+  { folio: 80, alt: 'Back cover. A moth circles the porch lamp beside the words “Somebody always left a light on.”' },
 ]
 
 const questions = [
-  ['What do you need from me?', 'Start with the names you know and tell me whose story you want to find. Places, dates, old photos or papers help if you have them.'],
-  ['How far back can you go?', 'As far as the records go. How far back that takes us depends on what survives and which records I can find.'],
-  ['Is it private?', 'You can share details with me in a private Messenger conversation. You can also read our privacy policy below.'],
-  ['What if the records are thin?', 'I’ll tell you what I could find and where the trail ends. If you don’t love it, you don’t pay.'],
-  ['Will it be ready for the holidays?', 'You’ll have it within a week of sending me your family’s details. If you have a date in mind, tell me when you message.'],
+  ['What details do you need to get started?', 'Start with the names you know and tell us whose story you want to find. Places, dates, old photos or papers help if you have them.'],
+  ['How far back can you go?', 'As far as the records go. How far back that takes us depends on what survives and which records we can find.'],
+  ['Is it private?', 'You can share details with us in a private Messenger conversation. You can also read our privacy policy below.'],
+  ['What if the records are thin?', 'We’ll tell you what we found and where the trail ends. If you don’t love it, you don’t pay.'],
+  ['Will it be ready for the holidays?', 'You’ll have it within a week of sending us your family’s details. If you have a date in mind, tell us when you message.'],
 ]
 
 const steps = [
-  ['Message us', 'Tell me you’d like to start a book.'],
-  ['Tell me the names you know', 'Choose one person or the whole family.'],
-  ['I research and build', 'I follow the records and put the story together.'],
-  ['Get your book and song', 'You get both within a week of sending me your family’s details.'],
+  ['Message us', 'Tell us you’d like to start a book.'],
+  ['Tell us the names you know', 'Choose one person or the whole family.'],
+  ['We research and build', 'We follow the records and put the story together.'],
+  ['Get your book and song', 'You get both within a week of sending us your family’s details.'],
 ]
 
 function StartLink() {
@@ -78,10 +91,9 @@ export default function FamilyBookPage() {
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>A family history book of your own</p>
             <h1 id="family-hero-title">The perfect holiday gift, <em>one the whole family will enjoy.</em></h1>
-            <p className={styles.intro}>I trace your family’s story through the records and turn what I find into a book and a song of your own.</p>
+            <p className={styles.intro}>We trace your family’s story through the records and turn what we find into a book and a song of your own.</p>
             <div className={styles.heroActions}>
               <StartLink />
-              {/* TODO: Replace the sample anchor with AVA's share-size PDF when ready. */}
               <FragmentLink className={styles.textLink} href="#sample">See a sample book <span aria-hidden="true">↓</span></FragmentLink>
             </div>
           </div>
@@ -92,9 +104,9 @@ export default function FamilyBookPage() {
           <div className={`${styles.wrap} ${styles.story}`}>
             <div className={styles.storyCopy}>
               <h2 id="monty-title">Her name <em>was Monty.</em></h2>
-              <p>I went looking for my family&apos;s story, and I found people I never knew I had. I dug through old papers, old documents and old newspapers, and I brought our story to life in a book. It&apos;s full of things none of us knew.</p>
-              <p>In 1957, <i>The Cash Box</i> printed her husband’s name. The book prints hers.</p>
-              <p>Now I want to do it for your family.</p>
+              <p>Wes went looking for his family’s story. In old papers and newspapers, he found relatives he’d never heard of and stories his family had never been told.</p>
+              <p>In 1957, <i>The Cash Box</i> printed her husband’s name. In the book we made for Wes, we printed hers.</p>
+              <p>We can do the same for your family.</p>
             </div>
             <MontyReveal />
           </div>
@@ -103,7 +115,7 @@ export default function FamilyBookPage() {
         <section className={`${styles.wrap} ${styles.included}`} aria-labelledby="included-title">
           <div>
             <h2 id="included-title">Here&apos;s what you get</h2>
-            <p>It can be about one person, like a grandparent, or the whole family. You choose the direction. I do the work.</p>
+            <p>It can be about one person, like a grandparent, or the whole family. You choose the direction. We do the work.</p>
           </div>
           <ul className={styles.deliverables}>
             <li>Full family history research as far as it goes</li>
@@ -116,9 +128,9 @@ export default function FamilyBookPage() {
           <div className={styles.wrap}>
             <div className={styles.sampleHeader}>
               <h2 id="sample-title">Look inside</h2>
-              <p><i>The Jukebox and the Porch Light</i><br />The book I made for my family.</p>
+              <p><i>The Jukebox and the Porch Light</i><br />We made this book about Wes’s family. In this sample, we’ve changed the names.</p>
             </div>
-            <BookPreview chapters={chapters} />
+            <BookPreview pages={samplePages} />
           </div>
         </section>
 
@@ -129,7 +141,7 @@ export default function FamilyBookPage() {
               <p>The research, the book and the song:</p>
               <p className={styles.price}>$444</p>
               <p className={styles.guarantee}>And if you don&apos;t love it, you don&apos;t pay.</p>
-              <p>You&apos;ll have it within a week of sending me your family&apos;s details.</p>
+              <p>You&apos;ll have it within a week of sending us your family&apos;s details.</p>
             </div>
             <div className={styles.options}>
               <h3>Additional options</h3>

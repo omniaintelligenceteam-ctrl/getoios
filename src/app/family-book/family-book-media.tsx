@@ -141,23 +141,31 @@ export function MontyReveal() {
   )
 }
 
-type Chapter = { file: string; alt: string }
+type SamplePage = { folio: number; alt: string }
 
-export function BookPreview({ chapters }: { chapters: Chapter[] }) {
+export function BookPreview({ pages }: { pages: SamplePage[] }) {
   const trackRef = useRef<HTMLOListElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(0)
+  const [enlarged, setEnlarged] = useState(false)
+  const current = pages[index]
+  const imagePath = (folio: number) => `${assetPath}whitaker/${folio}.webp`
 
   useEffect(() => {
     trackRef.current?.setAttribute('data-enhanced', '')
   }, [])
 
-  function go(direction: number, animate: boolean) {
+  function go(direction: number) {
     const track = trackRef.current
-    if (!track) return
+    if (!track || !track.clientWidth) return
+    const from = Math.round(track.scrollLeft / track.clientWidth)
+    const target = Math.max(0, Math.min(pages.length - 1, from + direction))
+    track.scrollTo({ left: target * track.clientWidth, behavior: 'instant' })
+  }
 
-    const target = Math.max(0, Math.min(chapters.length - 1, index + direction))
-    const behavior = animate && !window.matchMedia(reducedMotion).matches ? 'smooth' : 'instant'
-    track.scrollTo({ left: target * track.clientWidth, behavior })
+  function openPage() {
+    setEnlarged(true)
+    dialogRef.current?.showModal()
   }
 
   return (
@@ -166,22 +174,41 @@ export function BookPreview({ chapters }: { chapters: Chapter[] }) {
         aria-label="Sample book pages"
         className={styles.pages}
         data-lenis-prevent
-        onScroll={({ currentTarget }) => setIndex(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth))}
+        onScroll={({ currentTarget: track }) => {
+          const position = Math.round(track.scrollLeft / track.clientWidth)
+          setIndex(Math.max(0, Math.min(pages.length - 1, position)))
+        }}
+        onKeyDown={event => {
+          if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+          event.preventDefault()
+          go(event.key === 'ArrowLeft' ? -1 : 1)
+        }}
         ref={trackRef}
         role="list"
         tabIndex={0}
       >
-        {chapters.map(({ file, alt }) => (
-          <li key={file} className={styles.bookPage}>
-            <Image src={`${assetPath}${file}`} alt={alt} width={1080} height={1080} unoptimized />
+        {pages.map(({ folio, alt }) => (
+          <li key={folio} className={styles.bookPage}>
+            <Image src={imagePath(folio)} alt={alt} width={1600} height={1600} sizes="(max-width: 704px) calc(100vw - 40px), 664px" loading="lazy" />
           </li>
         ))}
       </ol>
       <div className={styles.previewControls}>
-        <button aria-label="Previous page" disabled={index === 0} onClick={(event) => go(-1, event.detail > 0)}>←</button>
-        <span aria-live="polite">Page {index + 1} of {chapters.length}</span>
-        <button aria-label="Next page" disabled={index === chapters.length - 1} onClick={(event) => go(1, event.detail > 0)}>→</button>
+        <button type="button" aria-label="Previous page" disabled={index === 0} onClick={() => go(-1)}>←</button>
+        <span role="status" aria-atomic="true">Page {index + 1} of {pages.length}</span>
+        <button type="button" aria-label="Next page" disabled={index === pages.length - 1} onClick={() => go(1)}>→</button>
+        <button type="button" className={styles.enlarge} onClick={openPage}>Enlarge page</button>
       </div>
+      <dialog className={styles.zoom} ref={dialogRef} onClose={() => setEnlarged(false)} aria-labelledby="zoom-title">
+        <div className={styles.zoomBar}>
+          <strong id="zoom-title">Page {index + 1} of {pages.length}</strong>
+          <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
+        </div>
+        {enlarged && <div key={current.folio} className={styles.zoomSheet} role="region" aria-label="Enlarged page, scroll to explore" data-lenis-prevent tabIndex={0}>
+          <Image src={imagePath(current.folio)} alt={current.alt} width={1600} height={1600} unoptimized loading="eager" />
+        </div>}
+      </dialog>
     </div>
   )
 }
