@@ -436,6 +436,10 @@
 .readerSheet[data-zoomed="true"] { touch-action: auto; }
 .readerSheet[data-zoomed="true"] img { width: max(1100px, 100cqw, 100cqh); }
 
+@media (max-width: 659px) {
+  .pageWall li:nth-child(odd) .thumbnail { transform-origin: left center; }
+  .pageWall li:nth-child(even) .thumbnail { transform-origin: right center; }
+}
 @media (min-width: 660px) {
   .pageWall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

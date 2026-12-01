@@ -187,6 +187,7 @@ export function BookPreview({ pages }: { pages: SamplePage[] }) {
                 if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !dialog.current) return
                 event.preventDefault()
                 opener.current = event.currentTarget
+                setZoomed(false)
                 setIndex(position)
                 dialog.current.showModal()
               }}>
@@ -198,7 +199,9 @@ export function BookPreview({ pages }: { pages: SamplePage[] }) {
       </ol>
 
       <dialog className={styles.lightbox} ref={dialog} aria-label="Sample book reader"
-        data-lenis-prevent onKeyDown={handleKeys} onClose={() => {
+        data-lenis-prevent onKeyDown={handleKeys} onClose={event => {
+          // Native close events can arrive after a visitor has reopened another page.
+          if (event.currentTarget.open) return
           setIndex(null)
           setZoomed(false)
           touchStart.current = null
@@ -225,11 +228,11 @@ export function BookPreview({ pages }: { pages: SamplePage[] }) {
               const dy = touch.clientY - start.y
               if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.4) turn(dx < 0 ? 1 : -1)
             }}>
-            <Image src={`${directory}${current.folio}.webp`} alt={current.alt} width={1600} height={1600} unoptimized loading="eager" />
+            <Image key={current.folio} src={`${directory}${current.folio}.webp`} alt={current.alt} width={1600} height={1600} unoptimized loading="eager" />
           </div>
           <div className={styles.readerControls}>
             <button type="button" aria-label="Previous page" aria-disabled={index === 0} onClick={() => turn(-1)}>←</button>
-            <span role="status" aria-atomic="true">Page {index + 1} of {pages.length}<small>Printed page {current.folio}</small></span>
+            <span role="status" aria-atomic="true">Page {index + 1} of {pages.length}{' '}<small>Printed page {current.folio}</small></span>
             <button type="button" aria-label="Next page" aria-disabled={index === pages.length - 1} onClick={() => turn(1)}>→</button>
             <button type="button" onClick={() => setZoomed(!zoomed)}>{zoomed ? 'Fit page' : 'Zoom in'}</button>
           </div>

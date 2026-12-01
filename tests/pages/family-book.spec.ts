@@ -90,8 +90,16 @@ test('the wall lays out all approved folios and lifts hover and keyboard focus w
   await page.keyboard.press('Tab')
   await expect(links.nth(6)).toBeFocused()
   await expect.poll(() => links.nth(6).evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(before[6][2] * 1.10)
+  await page.setViewportSize({ width: 650, height: 800 })
+  await page.mouse.move(0, 0)
+  const widthBeforeHover = await page.evaluate(() => document.documentElement.scrollWidth)
+  await links.nth(3).hover()
+  await expect.poll(() => links.nth(3).evaluate(el => el.getBoundingClientRect().width / el.offsetWidth)).toBeGreaterThan(1.10)
+  const edge = (await links.nth(3).boundingBox())!
+  expect(edge.x + edge.width).toBeLessThanOrEqual(650)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(widthBeforeHover)
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  expect(await links.nth(6).evaluate(el => getComputedStyle(el).transform)).toBe('none')
+  expect(await links.nth(3).evaluate(el => getComputedStyle(el).transform)).toBe('none')
 })
 
 test('desktop lightbox fits the selected folio, contains focus and reads the full excerpt in order', async ({ page }) => {
