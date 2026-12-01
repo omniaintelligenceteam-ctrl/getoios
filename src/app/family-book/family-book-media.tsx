@@ -28,7 +28,6 @@ export function FamilyReel({ poster }: { poster: string }) {
     const reel = reelRef.current
     const motion = window.matchMedia(reducedMotion)
     if (!reel) return
-    reel.controls = false
     reel.dataset.reelReady = ''
     if (motion.matches || window.matchMedia('(prefers-reduced-data: reduce)').matches) return
     if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
@@ -57,11 +56,6 @@ export function FamilyReel({ poster }: { poster: string }) {
           className={styles.video}
           controls
           muted
-          onPlaying={({ currentTarget }) => {
-            currentTarget.controls = true
-            if (document.activeElement === currentTarget.nextElementSibling) currentTarget.focus()
-            currentTarget.dataset.reelStarted = ''
-          }}
           onVolumeChange={({ currentTarget }) => setMuted(currentTarget.muted)}
           playsInline
           poster={poster}
@@ -72,13 +66,6 @@ export function FamilyReel({ poster }: { poster: string }) {
         >
           <a href={`${assetPath}01-video.mp4`}>Open the family book film</a>
         </video>
-        <button
-          className={styles.manualPlay}
-          onClick={() => void reelRef.current?.play().catch(() => {})}
-          type="button"
-        >
-          <span aria-hidden="true">▶</span> Play film
-        </button>
       </div>
       <figcaption className={styles.reelCaption}>
         <span>The Jukebox and the Porch Light</span>

@@ -191,24 +191,6 @@
   box-shadow: 0 18px 44px #0007;
 }
 
-.manualPlay {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  display: none;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding-inline: 12px;
-  border: 1px solid #f4e8d380;
-  background: var(--night);
-  color: var(--paper);
-  font-size: .875rem;
-}
-
-.video[data-reel-ready]:not([data-reel-started]) + .manualPlay { display: inline-flex; }
-.manualPlay span { color: var(--amber); font-size: .75rem; }
-
 .reelCaption {
   display: flex;
   justify-content: space-between;
