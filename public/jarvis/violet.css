@@ -1407,3 +1407,7 @@ body {
   width: 44%;
   height: 44%;
 }
+/* In the hub the mark sits on violet art, so it is all white there. */
+#network .hub svg path {
+  fill: #fff;
+}
