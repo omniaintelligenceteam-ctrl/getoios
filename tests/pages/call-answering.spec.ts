@@ -83,6 +83,8 @@ async function readSurfaces(page: Page): Promise<Surface[]> {
 test.describe('No call-answering claims', () => {
   for (const route of ROUTES) {
     test(`${route} sells a chief of staff, not a receptionist`, async ({ page }) => {
+      // The copy scan does not need to wait for the campaign's autoplaying film to buffer.
+      if (route === '/family-book') await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(route)
       await page.waitForLoadState('networkidle')
       if (route === '/') await expect(page.locator('html[data-ready]')).toHaveCount(1, { timeout: 15_000 })
