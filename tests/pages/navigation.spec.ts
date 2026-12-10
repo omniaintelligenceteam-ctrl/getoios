@@ -40,7 +40,7 @@ test.describe('Navigation: old page addresses open the front door', () => {
       await expect(page.locator('html[data-ready]')).toHaveCount(1, { timeout: 15_000 })
       expect(new URL(page.url()).pathname).toBe('/')
       expect(new URL(page.url()).hash).toBe(hash)
-      await expect(page.locator(`section${hash}`)).toBeInViewport()
+      await expect(page.locator(hash)).toBeInViewport()
     })
   }
 
@@ -50,7 +50,7 @@ test.describe('Navigation: old page addresses open the front door', () => {
     expect(answer.headers()['location']).toBe('/?utm_source=test')
     await page.goto('/about?utm_source=test')
     await expect(page).toHaveURL('/?utm_source=test')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jarvis is three hires in one')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('You run the work. Jarvis runs the rest.')
   })
 
   test('a redirect keeps the query string of the old address', async ({ request }) => {
@@ -154,3 +154,4 @@ test.describe('Navigation: Mobile menu', () => {
     await expect(mobileNavLink).toBeVisible()
   })
 })
+
