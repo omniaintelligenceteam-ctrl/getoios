@@ -1,664 +1,445 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="tonal" data-motion>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jarvis: three hires in one for small-business owners</title>
-<meta name="description" content="Jarvis is your assistant for your business and your life, your chief of staff, and your full management team. Omnia AI Intelligence installs him, and nothing is spent, sent or deleted without your tap.">
-<link rel="canonical" href="https://getoios.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="OIOS by Omnia AI Intelligence">
-<meta property="og:url" content="https://getoios.com/">
-<meta property="og:title" content="Jarvis: three hires in one for small-business owners">
-<meta property="og:description" content="An assistant for your business and your life, a chief of staff and a full management team. Nothing is spent, sent or deleted without your tap.">
-<meta property="og:image" content="https://getoios.com/jarvis/share-three-hires.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jarvis is three hires in one: an assistant, a chief of staff and a management team for small-business owners">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jarvis: three hires in one for small-business owners">
-<meta name="twitter:description" content="An assistant for your business and your life, a chief of staff and a full management team. Nothing is spent, sent or deleted without your tap.">
-<meta name="twitter:image" content="https://getoios.com/jarvis/share-three-hires.jpg">
-<link rel="icon" href="/icon.png" type="image/png" sizes="512x512">
-<link rel="shortcut icon" href="/favicon.ico">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/jarvis/assets/system.css">
-<link rel="stylesheet" href="/jarvis/assets/ui/cards.css">
-<link rel="stylesheet" href="/jarvis/assets/motion/motion.css">
-<link rel="stylesheet" href="/jarvis/assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="/jarvis/assets/layout/layout.css">
-<link rel="stylesheet" href="/jarvis/assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #ffffff; --p-surface: #f1f1f1; --p-ink: #090909; --p-muted: #575757;
-  --p-accent: #762bee; --p-accent-ink: #ffffff; --p-action: #762bee; --p-action-ink: #ffffff;
-  --p-inv-bg: #090909; --p-inv-surface: #161616; --p-inv-ink: #ffffff; --p-inv-muted: #969696;
-  --p-inv-accent: #762bee; --p-inv-accent-ink: #ffffff; --p-inv-action: #762bee; --p-inv-action-ink: #ffffff;
-  --font-display: "Host Grotesk", system-ui, sans-serif;
-  --font-text: "Host Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.04em;
-}
-</style>
-<link rel="stylesheet" href="/jarvis/assets/ui/base.css">
-<link rel="stylesheet" href="/jarvis/assets/ui/window/fragment.css">
-<link rel="stylesheet" href="/jarvis/assets/ui/chat/fragment.css">
-<link rel="stylesheet" href="/jarvis/assets/ui/search/fragment.css">
-<link rel="stylesheet" href="/jarvis/assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="/jarvis/assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="/jarvis/assets/ui/files/fragment.css">
-<link rel="stylesheet" href="/jarvis/assets/ui/doc/fragment.css">
-<link rel="stylesheet" href="/jarvis/assets/diagrams/diagram.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="/jarvis/assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/jarvis/assets/moments/moments.js">
-<link rel="modulepreload" href="/jarvis/assets/moments/lib.js">
-<link rel="modulepreload" href="/jarvis/assets/moments/letters-assemble/moment.js">
-<link rel="modulepreload" href="/jarvis/assets/moments/line-carries-colour/moment.js">
-<link rel="stylesheet" href="/jarvis/door.css?v=4">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://getoios.com/#org","name":"Omnia AI Intelligence","alternateName":"OIOS","url":"https://getoios.com","logo":"https://getoios.com/icon.png"},
- {"@type":"SoftwareApplication","name":"Jarvis","applicationCategory":"BusinessApplication","operatingSystem":"Web, iPhone","description":"Three hires in one for small-business owners: an assistant for your business and your life, a chief of staff and a full management team. Installed by Omnia AI Intelligence. Every outbound message waits for the owner's approval.","publisher":{"@id":"https://getoios.com/#org"},"url":"https://getoios.com/"},
- {"@type":"WebPage","@id":"https://getoios.com/","url":"https://getoios.com/","name":"Jarvis: three hires in one for small-business owners","isPartOf":{"@type":"WebSite","url":"https://getoios.com","name":"OIOS by Omnia AI Intelligence"}}
-]}
-</script>
-</head>
-<body>
-<!-- type: software
-     deal: hero triptych, nav nav-mega, close close-word, footer footer-dark, rhythm space, buttons tonal,
-           mark the client's own Omnia mark, grounds none (the lit ground is sand), type host, radius soft
-     effect: gradient-mesh in the one [data-visual] frame (#assistant); card ground painterly-landscape (#chief)
-     moments: line-carries-colour (#team), letters-assemble (#rule)
-     The page is a stack of screens: the hero alone on the first, every other section one or two. -->
+<html lang="en"
+  ><head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1" /><title
+      >Jarvis: three hires in one for small-business owners</title
+    >
+    <meta
+      name="description"
+      content="Jarvis is your assistant for your business and your life, your chief of staff, and your full management team. Omnia AI Intelligence installs him, and nothing is spent, sent or deleted without your tap." />
+    <link rel="canonical" href="https://getoios.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OIOS by Omnia AI Intelligence" />
+    <meta property="og:url" content="https://getoios.com/" />
+    <meta
+      property="og:title"
+      content="Jarvis: three hires in one for small-business owners" />
+    <meta
+      property="og:description"
+      content="An assistant for your business and your life, a chief of staff and a full management team. Nothing is spent, sent or deleted without your tap." />
+    <meta
+      property="og:image"
+      content="https://getoios.com/jarvis/share-three-hires.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Jarvis is three hires in one: an assistant, a chief of staff and a management team for small-business owners" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Jarvis: three hires in one for small-business owners" />
+    <meta
+      name="twitter:description"
+      content="An assistant for your business and your life, a chief of staff and a full management team. Nothing is spent, sent or deleted without your tap." />
+    <meta
+      name="twitter:image"
+      content="https://getoios.com/jarvis/share-three-hires.jpg" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://getoios.com/#org",
+            "name": "Omnia AI Intelligence",
+            "alternateName": "OIOS",
+            "url": "https://getoios.com",
+            "logo": "https://getoios.com/icon.png"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Jarvis",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web, iPhone",
+            "description": "Three hires in one for small-business owners: an assistant for your business and your life, a chief of staff and a full management team. Installed by Omnia AI Intelligence. Every outbound message waits for the owner's approval.",
+            "publisher": { "@id": "https://getoios.com/#org" },
+            "url": "https://getoios.com/"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://getoios.com/",
+            "url": "https://getoios.com/",
+            "name": "Jarvis: three hires in one for small-business owners",
+            "isPartOf": {
+              "@type": "WebSite",
+              "url": "https://getoios.com",
+              "name": "OIOS by Omnia AI Intelligence"
+            }
+          }
+        ]
+      }</script
+    ><link rel="stylesheet" href="/jarvis/violet.css" /><script
+      defer
+      src="/jarvis/violet.js"
+    ></script></head
+  ><body id="top">
+    <a class="skip" href="#main">Skip to content</a
+    ><noscript
+      ><style>
+        #listen,
+        .menu,
+        .signal,
+        #desk,
+        #demoNote,
+        #network,
+        .example,
+        #players,
+        .choices,
+        #rule canvas,
+        section[aria-label] {
+          display: none !important;
+        }
+        header nav {
+          display: none !important;
+        }
+        #handoff:has([value="email"]:checked) #phone {
+          display: none;
+        }
+        .fallbackSent {
+          display: none;
+        }
+        #sent:target + noscript .fallbackSent {
+          display: block;
+        }
+      </style></noscript
+    ><div class="wrap"
+      ><header
+        ><a class="brand" href="#top"
+          ><svg viewBox="0 0 40 40" id="mark"></svg>Jarvis</a
+        ><nav id="nav" aria-label="Main"
+          ><a href="#today">Product</a><a href="#tools">Integrations</a
+          ><a href="#setup">How it works</a><a href="#questions">FAQ</a></nav
+        ><a class="btn" href="#start">Request a call <i data-i="up"></i></a
+        ><button
+          class="menu"
+          aria-label="Toggle navigation"
+          aria-controls="nav"
+          aria-expanded="false"
+          ><i data-i="menu"></i></button
+      ></header>
+      <main id="main"
+        ><div class="copy"
+          ><div class="eyebrow">AI chief of staff for small business</div
+          ><h1 id="hero-h"
+            >You run the work. <span>Jarvis runs the rest.</span></h1
+          ><p
+            >Talk to Jarvis. He manages your calendar, follows up with leads,
+            and prepares quotes and invoices. You approve what goes out.</p
+          ><div class="actions"
+            ><a class="btn gold" href="#start"
+              >Hire Jarvis <i data-i="arrow"></i></a
+            ><button class="btn" id="listen"></button></div
+          ><audio
+            preload="none"
+            src="/jarvis/assets/voice/jarvis-liam.mp3"
+          ></audio
+        ></div>
+        <div class="stage"
+          ><img class="core" alt="" src="/jarvis/violet-core.webp" /><div
+            class="pulse"
+          ></div
+          ><button class="signal" id="motion"
+            ><span class="dot"></span>Jarvis &nbsp; / &nbsp;
+            <span id="status">Standby</span
+            ><span id="toggle"></span></button></div
+      ></main>
+      <section aria-label="Explore the three roles"></section
+    ></div>
+    <dialog
+      ><button aria-label="Close" onclick="this.parentElement.close()">×</button
+      ><small>Jarvis in action · Example</small><h2></h2><p></p
+      ><a class="btn gold">Explore this role <i data-i="arrow"></i></a
+    ></dialog>
 
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="/jarvis/assets/brand/mark-purple-black.svg" alt="" width="24" height="24">Jarvis</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#today">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">The three hires</p>
-              <a href="#assistant">Assistant <span>For business and for life</span></a>
-              <a href="#chief">Chief of staff <span>Brings you what needs you</span></a>
-              <a href="#team">Management team <span>Money, sales and paperwork</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">The management team</p>
-              <a href="#money">Money <span>Invoices sent and chased</span></a>
-              <a href="#sales">Sales <span>Quotes from your prices</span></a>
-              <a href="#customers">Customers <span>Replies in your voice</span></a>
-              <a href="#paperwork">Paperwork <span>Forms filled and filed</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#rule">
-              <div class="panel"><img class="frame__img" src="/jarvis/assets/hires/hero-closing-v2-720.webp" alt="A bookshop owner turns the sign on the door at the end of the day" width="720" height="720" loading="lazy" style="object-position: 50% 32%"></div>
-              <span class="t-card">The rule</span>
-              <span class="t-small muted">Nothing without your tap</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
-      <div class="nav__item"><a class="nav__link" href="#setup">Setup</a></div>
-      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#start">Request a call or email</a>
+    <div id="rest">
+      <div id="today" class="block"
+        ><div class="wrap center">
+          <small>Interactive demo</small
+          ><h2>Your morning, <span>ready for review.</span></h2>
+          <p
+            >Pick a business and open a task. Jarvis has already drafted the
+            reply. Edit it, approve it, or keep it for later.</p
+          >
+          <noscript
+            ><p
+              >Jarvis prepares quotes, replies and reminders. You decide what
+              goes out. Enable JavaScript to try the interactive demo.</p
+            ></noscript
+          ><div
+            id="industries"
+            class="row"
+            aria-label="Sample businesses"
+          ></div>
+          <noscript
+            ><h3>Example morning brief</h3
+            ><p
+              >Alex needs a walkthrough time, Jordan’s estimate is ready to
+              review, and invoice 2041 needs a follow-up. Jarvis has prepared
+              all three replies for your approval.</p
+            ></noscript
+          ><div id="desk" class="box"
+            ><div class="bar row between"
+              ><strong id="business"></strong
+              ><div class="row"
+                ><span class="sub" id="pending" aria-live="polite"></span
+                ><button class="minor" id="reset">Reset demo</button></div
+              ></div
+            ><div class="workspace"
+              ><div id="queue"></div><div id="draft"></div></div
+          ></div>
+          <p id="demoNote" class="sub"
+            >Sample data only. Nothing you approve here gets sent.</p
+          >
+        </div></div
+      >
+      <div id="jobs" class="block"
+        ><div class="wrap split"
+          ><div
+            ><small>Three roles, one Jarvis</small
+            ><h2>From your calendar <span>to your cash flow.</span></h2
+            ><p>See how Jarvis handles a day at a landscape lighting company.</p
+            ><div class="choices"></div></div
+          ><div class="box example" aria-live="polite"></div></div
+      ></div>
+      <div id="voice" class="block"
+        ><div class="wrap split"
+          ><div
+            ><small>Voice briefing</small
+            ><h2>Start the day <span>hands-free.</span></h2
+            ><p
+              >Listen to the same morning brief in two voices. Pick the one
+              you’d like to hear on the way to your first job.</p
+            ></div
+          ><div
+            ><noscript
+              ><a href="/jarvis/assets/voice/jarvis-liam.mp3"
+                >Listen to Jarvis</a
+              >
+              ·
+              <a href="/jarvis/assets/voice/ava-heart.mp3"
+                >Listen to Ava</a
+              ></noscript
+            ><div id="players"></div
+            ><p class="sub">Both samples use synthetic voices.</p
+            ><audio
+              id="ava"
+              preload="metadata"
+              src="/jarvis/assets/voice/ava-heart.mp3"
+            ></audio></div></div
+      ></div>
+      <div id="tools" class="block"
+        ><div class="wrap center"
+          ><small>Integrations</small
+          ><h2>Keep the tools <span>you already use.</span></h2
+          ><p
+            >Choose which accounts Jarvis can access. Select a tool to see how
+            it fits into your day.</p
+          >
+          <div id="network"
+            ><svg
+              class="wire"
+              viewBox="0 0 800 244"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M180 34C330 34 295 122 400 122S470 34 620 34M180 122H620M180 210C330 210 295 122 400 122S470 210 620 210"
+              /></svg
+            ><div class="hub"></div></div
+          ><p id="integration" aria-live="polite"></p></div
+      ></div>
+      <div id="rule" class="block center"
+        ><div class="wrap"
+          ><small>Owner approval</small
+          ><h2>You have <span>the final say.</span></h2
+          ><p
+            >Jarvis can read, organize, and draft on his own. He waits for your
+            approval before sending a message, spending money, or deleting
+            anything.</p
+          ></div
+        ><svg
+          id="silk"
+          viewBox="0 0 1440 200"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg
+      ></div>
+      <div id="setup" class="block"
+        ><div class="wrap split"
+          ><div
+            ><small>How it works</small
+            ><h2>Built around <span>your business.</span></h2
+            ><p
+              >An Omnia partner sets up Jarvis with you in the first month. Then
+              you meet monthly to decide what to hand off next.</p
+            ><a href="#start" class="link">Talk to Omnia →</a></div
+          >
+          <ol id="steps"
+            ><li
+              ><h3>Choose the first task</h3
+              ><p
+                >Start with a job you repeat every week, like following up on
+                open estimates. Decide where you want to review the work.</p
+              ></li
+            ><li
+              ><h3>Connect your accounts</h3
+              ><p
+                >Omnia connects the tools you approve and sets up Jarvis with
+                your prices, policies, and writing style.</p
+              ></li
+            ><li
+              ><h3>Check the first result</h3
+              ><p
+                >Review a real example together. Your partner adjusts the
+                details before you put Jarvis to work.</p
+              ></li
+            ><li
+              ><h3>Expand each month</h3
+              ><p
+                >Pick the next priority. Omnia builds one larger addition or two
+                smaller ones each month.</p
+              ></li
+            ></ol
+          ></div
+        ></div
+      >
+      <div id="questions" class="block"
+        ><div class="wrap split"
+          ><div
+            ><small>FAQ</small><h2>Questions <span>owners ask.</span></h2
+            ><a class="link" href="mailto:team@getoios.com"
+              >Email the team →</a
+            ></div
+          ><div>
+            <details open
+              ><summary>Will Jarvis work for my kind of business?</summary
+              ><p
+                >Jarvis is built for small-business owners. A contractor might
+                start with estimates, a café with catering requests, and a
+                dental office with scheduling. Your first conversation with
+                Omnia helps identify the best fit.</p
+              ></details
+            >
+            <details
+              ><summary>What can Jarvis do on his own?</summary
+              ><p
+                >He can read the accounts you connect, prepare drafts, organize
+                files, and flag reminders. Sending, spending, and deleting
+                require your approval.</p
+              ></details
+            >
+            <details
+              ><summary>What if I decline a draft?</summary
+              ><p>Jarvis keeps it for later. Nothing goes out.</p></details
+            >
+            <details
+              ><summary>How long does setup take?</summary
+              ><p
+                >Your Omnia partner works with you during the first month to
+                connect your tools, test the first task, and put it into use.</p
+              ></details
+            >
+            <details
+              ><summary>Who owns what Omnia builds?</summary
+              ><p
+                >You own the tools, connections, and data Omnia builds or
+                organizes for your business. You can take them with you if you
+                leave.</p
+              ></details
+            >
+          </div></div
+        ></div
+      >
+      <div id="start" class="block"
+        ><div class="wrap split"
+          ><div
+            ><small>Hire Jarvis</small
+            ><h2>What would you <span>hand off first?</span></h2
+            ><p
+              >Request a call or email. An Omnia partner will help you choose
+              the first job for Jarvis. No account or credit card required.</p
+            ></div
+          >
+          <form id="handoff" class="box" action="/api/handoff" method="post">
+            <input type="hidden" name="interest" /><label hidden
+              >Company<input
+                name="company"
+                tabindex="-1"
+                autocomplete="off" /></label
+            ><label
+              >Your name<input
+                autocomplete="name"
+                required
+                name="fullName"
+                maxlength="120"
+                pattern=".*\S.*" /></label
+            ><label
+              >Industry<input
+                required
+                name="industry"
+                maxlength="120"
+                pattern=".*\S.*" /></label
+            ><label
+              >Email<input
+                required
+                name="email"
+                autocomplete="email"
+                type="email"
+                maxlength="200"
+            /></label>
+            <fieldset
+              ><legend>How should we reach you?</legend
+              ><label
+                ><input name="reply" type="radio" value="call" checked />Call
+                me</label
+              ><label
+                ><input name="reply" type="radio" value="email" />Email
+                me</label
+              ></fieldset
+            >
+            <label id="phone"
+              >Phone number<input
+                name="phoneNumber"
+                type="tel"
+                autocomplete="tel"
+                maxlength="40"
+                pattern="(?:[^0-9]*[0-9]){7,15}[^0-9]*"
+            /></label>
+            <button class="btn gold">Request a call or email →</button
+            ><div id="sent" tabindex="-1" role="status"></div
+            ><noscript
+              ><p class="fallbackSent"
+                >Your request is in. Omnia will be in touch.</p
+              ></noscript
+            ></form
+          ></div
+        ></div
+      >
+      <footer id="contact" class="wrap"
+        ><div class="row between"
+          ><a class="brand" href="#top">Jarvis</a
+          ><div class="links"
+            ><a href="#today">Product</a><a href="#voice">Voices</a
+            ><a href="#tools">Integrations</a><a href="#setup">Setup</a
+            ><a href="#questions">FAQ</a><a href="#start">Hire Jarvis</a></div
+          ></div
+        ><div class="legal row between"
+          ><span class="sub">© 2026 Omnia AI Intelligence</span
+          ><div class="links"
+            ><a href="/privacy">Privacy</a><a href="/terms">Terms</a
+            ><a href="/sms">Texting</a><a href="#top">Back to top ↑</a></div
+          ></div
+        ></footer
+      >
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</header>
-
-<main id="main">
-
-  <!-- 1. HERO: triptych. Three sets, one per hire. -->
-  <section class="hero hero--triptych" id="top" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="span-3">
-        <h1 id="hero-h">Jarvis is three hires in one</h1>
-        <p class="hero__lead">He is your assistant for your business and your life, your chief of staff and your full management team. Omnia AI Intelligence installs him for small-business owners in 4 steps.</p>
-      </div>
-      <div class="ly-collage span-6 start-4" role="img" aria-label="Three views of Jarvis at work: the assistant's day list beside a family kitchen, the chief of staff's morning brief in a café, and the management team's quote and paid invoice in a back office">
-        <div class="ly-collage__set is-on">
-          <div class="ly-piece k11"><img src="/jarvis/assets/hires/hero-home-v2-1200.webp" srcset="/jarvis/assets/hires/hero-home-v2-720.webp 720w, /jarvis/assets/hires/hero-home-v2-1200.webp 1200w" sizes="(max-width: 1023px) 62vw, 450px" alt="" width="1200" height="1200" fetchpriority="high" style="object-position: 50% 50%"></div>
-          <div class="ly-piece k12"><img src="/jarvis/assets/hires/hero-closing-v2-720.webp" srcset="/jarvis/assets/hires/hero-closing-v2-720.webp 720w, /jarvis/assets/hires/hero-closing-v2-1200.webp 1200w" sizes="(max-width: 1023px) 48vw, 330px" alt="" width="1200" height="1200" style="object-position: 55% 50%"></div>
-          <div class="ly-piece pc-day k13">
-            <b>Today, Thursday</b>
-            <div class="ln"><em>7:30</em><span>School drop-off</span></div>
-            <div class="ln"><em>9:00</em><span>Delgado tasting</span></div>
-            <div class="ln is-new"><em>12:15</em><span>Dentist, moved from 9:00</span></div>
-            <div class="ln"><em>5:30</em><span>Soccer pickup</span></div>
-          </div>
-          <div class="ly-piece pc-hire k14"><small>Hire 1 of 3</small><strong>Assistant</strong><span>For your business and your life</span></div>
-        </div>
-        <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece k21"><img src="/jarvis/assets/hires/hero-cafe-v3-1200.webp" srcset="/jarvis/assets/hires/hero-cafe-v3-720.webp 720w, /jarvis/assets/hires/hero-cafe-v3-1200.webp 1200w" sizes="(max-width: 1023px) 52vw, 430px" alt="" width="1200" height="1500" style="object-position: 35% 50%"></div>
-          <div class="ly-piece pc-brief k22">
-            <small>Morning brief, 7:40</small>
-            <strong>3 need you</strong>
-            <div class="ln is-new"><span>Ridge Farms has not confirmed Thursday</span></div>
-            <div class="ln"><span>Invoice 2041 is 9 days late</span></div>
-            <div class="ln"><span>Sam Ortiz wants a yes on Saturday</span></div>
-            <p>14 handled since yesterday</p>
-          </div>
-          <div class="ly-piece pc-hire k23"><small>Hire 2 of 3</small><strong>Chief of staff</strong></div>
-        </div>
-        <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece k31"><img src="/jarvis/assets/hires/hero-back-office-v2-1200.webp" srcset="/jarvis/assets/hires/hero-back-office-v2-720.webp 720w, /jarvis/assets/hires/hero-back-office-v2-1200.webp 1200w" sizes="(max-width: 1023px) 60vw, 412px" alt="" width="1200" height="1200" style="object-position: 55% 50%"></div>
-          <div class="ly-piece pc-hire k32"><small>Hire 3 of 3</small><strong>Management team</strong></div>
-          <div class="ly-piece pc-paid k33"><b>Invoice 2041 paid</b><span>$640 by card, 9:12 am</span></div>
-          <div class="ly-piece pc-quote k34">
-            <small>Quote 119</small>
-            <b>Delgado anniversary dinner</b>
-            <div class="ln"><span>Short rib dinner, 40 plates</span><em>$1,520</em></div>
-            <div class="ln"><span>Servers, 2 for 4 hours</span><em>$320</em></div>
-            <div class="ln"><span>Delivery and setup</span><em>$85</em></div>
-            <div class="ln is-sum"><span>Total</span><em>$1,925</em></div>
-            <p>Waiting for your tap</p>
-          </div>
-        </div>
-      </div>
-      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#start">Request a call or email</a></div>
-    </div></div>
-  </section>
-
-  <!-- 2. TODAY: the product whole, live. The list beside the open item. door.js draws both panes
-       from its sample data; the markup here is the café's first item, for a page without script. -->
-  <section class="section" id="today" aria-labelledby="today-h" data-today>
-    <div class="wrap">
-      <div class="grid">
-        <h2 class="span-5" id="today-h">The product is one list of what needs your tap</h2>
-        <div class="span-6 start-7 stack-4">
-          <p class="muted">Jarvis reads your texts, email and calendar and does the work. What is left is a short list. Open an item, read the draft, then approve or decline it. This is a sample, so nothing really goes out.</p>
-          <p class="desk-only"><a class="link" href="#rule">See the rule he follows</a></p>
-        </div>
-      </div>
-      <div class="ui app ui-app fill" role="group" aria-label="Jarvis, today's list for a sample business">
-        <div class="app__bar">
-          <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="ui-win__crumb"><img class="app__mark" src="/jarvis/assets/brand/mark-purple-black.svg" alt="" width="14" height="14" loading="lazy">Jarvis <i>/</i> <b data-k="name">Fig Street Café</b></span>
-          <span class="ui-spacer"></span>
-          <fieldset class="app__biz">
-            <legend class="sr-only">Sample business</legend>
-            <label><input type="radio" name="biz" value="cafe" checked><span>Café</span></label>
-            <label><input type="radio" name="biz" value="dental"><span>Dental office</span></label>
-            <label><input type="radio" name="biz" value="shop"><span>Shop</span></label>
-            <label><input type="radio" name="biz" value="plumbing"><span>Plumber</span></label>
-          </fieldset>
-        </div>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win">
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Today<em data-need-num>3</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Handled<em>14</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Waiting<em>2</em></span>
-                <span class="ui-win__label">Hires</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Assistant</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Chief of staff</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Team</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>From</span><span>What</span><span>Status</span><span>Time</span></div>
-                <ul class="ui-win__rows" data-rows>
-                  <li class="ui-win__row is-sel" data-row="s1"><span class="ui-avatar" data-tone="1">SO</span><span class="ui-win__who"><button type="button" class="today__pick" data-pick="s1" aria-pressed="true">Sam Ortiz</button></span><span class="ui-win__sub">Move Saturday pickup to 4:00</span><span class="ui-win__st is-you" data-st>Needs you</span><span class="ui-win__age">7:36</span></li>
-                  <li class="ui-win__row" data-row="s2"><span class="ui-avatar" data-tone="2">RF</span><span class="ui-win__who"><button type="button" class="today__pick" data-pick="s2" aria-pressed="false">Ridge Farms</button></span><span class="ui-win__sub">Thursday delivery not confirmed</span><span class="ui-win__st is-you" data-st>Needs you</span><span class="ui-win__age">7:22</span></li>
-                  <li class="ui-win__row" data-row="s3"><span class="ui-avatar" data-tone="3">DD</span><span class="ui-win__who"><button type="button" class="today__pick" data-pick="s3" aria-pressed="false">Delgado dinner</button></span><span class="ui-win__sub">Quote 119, one price missing</span><span class="ui-win__st is-you" data-st>Needs you</span><span class="ui-win__age">7:10</span></li>
-                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">Ca</span><span class="ui-win__who">Calendar</span><span class="ui-win__sub">Dentist moved to 12:15</span><span class="ui-win__st is-done">Handled</span><span class="ui-win__age">7:31</span></li>
-                  <li class="ui-win__row"><span class="ui-avatar" data-tone="2">Pa</span><span class="ui-win__who">Paperwork</span><span class="ui-win__sub">Food permit renewal filed</span><span class="ui-win__st is-done">Handled</span><span class="ui-win__age">7:20</span></li>
-                  <li class="ui-win__row"><span class="ui-avatar" data-tone="3">Mo</span><span class="ui-win__who">Money</span><span class="ui-win__sub">Delgado deposit logged, $400</span><span class="ui-win__st is-done">Handled</span><span class="ui-win__age">7:12</span></li>
-                  <li class="ui-win__row"><span class="ui-avatar" data-tone="4">Sa</span><span class="ui-win__who">Sales</span><span class="ui-win__sub">Round Rock reminder set, Thursday</span><span class="ui-win__st is-done">Handled</span><span class="ui-win__age">7:05</span></li>
-                  <li class="ui-win__row"><span class="ui-avatar" data-tone="5">Cu</span><span class="ui-win__who">Customers</span><span class="ui-win__sub">3 replies drafted overnight</span><span class="ui-win__st is-done">Handled</span><span class="ui-win__age">6:58</span></li>
-                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">Te</span><span class="ui-win__who">Team</span><span class="ui-win__sub">Saturday rota filled, Jo covers</span><span class="ui-win__st is-done">Handled</span><span class="ui-win__age">6:40</span></li>
-                  <li class="ui-win__row"><span class="ui-avatar" data-tone="2">Br</span><span class="ui-win__who">Brief</span><span class="ui-win__sub">Morning brief ready for 7:40</span><span class="ui-win__st is-done">Handled</span><span class="ui-win__age">6:30</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open">
-          <div class="today__tabs" role="tablist" aria-label="The three items that need you">
-            <button type="button" role="tab" data-tab="s1" aria-selected="true">Assistant</button>
-            <button type="button" role="tab" data-tab="s2" aria-selected="false">Chief of staff</button>
-            <button type="button" role="tab" data-tab="s3" aria-selected="false">Team</button>
-          </div>
-          <div class="today__open" data-open>
-            <article class="tap" data-item="s1" data-state="wait">
-              <div class="tap__head"><span class="tap__hire">Assistant</span><span class="tap__kind">Text message</span><span class="ui-win__st is-you tap__flag" data-flag>Needs your tap</span></div>
-              <p class="tap__title">Send this text to Sam Ortiz?</p>
-              <p class="tap__why">Sam asked to move Saturday&rsquo;s pickup to 4:00. Your calendar is free then, and your dentist moved to 12:15.</p>
-              <blockquote class="tap__draft">Hey Sam, yes, 4:00 on Saturday works and forty is fine. I need the final headcount by Wednesday.
-Mike, Fig Street Café</blockquote>
-              <p class="tap__does">Sends from your business number and goes in Sam&rsquo;s file.</p>
-              <div class="tap__acts">
-                <button type="button" class="tap__btn tap__btn--yes" data-approve>Approve and send</button>
-                <button type="button" class="tap__btn" data-decline>Decline</button>
-              </div>
-            </article>
-          </div>
-          <p class="today__count" data-need-count aria-live="polite">3 need you</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. ASSISTANT: hire one. The page's one effect sits in this frame. -->
-  <section class="section" id="assistant" aria-labelledby="assistant-h">
-    <div class="wrap">
-      <div class="grid fill">
-        <div class="span-5 stack-5">
-          <h2 id="assistant-h">Your assistant for business and life</h2>
-          <p class="t-lead">Talk to him like a person, by phone, web or iPhone. He keeps your calendar, your promises and your tasks in one place, so everything runs smoothly and stays organized.</p>
-          <div class="stack-2">
-            <p>He remembers every conversation.</p>
-            <p>He writes in your voice.</p>
-            <p>He knows what needs you before the day starts.</p>
-          </div>
-          <p><a class="link" href="#voice">Hear how he sounds</a></p>
-        </div>
-        <div class="frame frame--split frame--fill span-6 start-7" data-visual data-fx="gradient-mesh" data-fx-seed="7" data-fx-params='{"speed":0,"calm":0.2,"calmX":0.5,"calmY":0.95,"tint":0.6,"relief":0.35}'>
-          <div class="stage stage--fade-b">
-            <div class="at-rise to-edge fit" style="--fit-max: 400px; --ax: max(24px, 50% - 200px); --ay: 56px; --ay-sm: 24px" data-ui-loop>
-              <div class="ui ui-panel ui-chat" data-ui="chat">
-                <div class="ui-head">
-                  <span class="ui-agent" aria-hidden="true"></span>
-                  <div class="ui-title">Jarvis</div>
-                  <span class="ui-chat__online">Listening</span>
-                  <span class="ui-spacer"></span>
-                </div>
-                <div class="ui-chat__body">
-                  <div class="ui-chat__day">Thursday, 7:42</div>
-                  <div class="ui-msg ui-msg--me">
-                    <span class="ui-msg__text">Remind me about the school form tonight.</span>
-                  </div>
-                  <div class="ui-msg ui-msg--bot">
-                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                    <span class="ui-msg__col"><span>It is on your list for <b>7:30 tonight</b>, after soccer pickup.</span></span>
-                  </div>
-                  <div class="ui-msg ui-msg--me" data-chat-q>
-                    <span class="ui-msg__text">Move my dentist to after the Delgado tasting, and ask Ridge Farms to confirm Thursday.</span>
-                  </div>
-                  <div class="ui-msg ui-msg--bot" data-chat-a>
-                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                    <span class="ui-msg__col">
-                      <span class="ui-chat__answer">Your dentist is now <b>12:15</b>, after the tasting. The text to Ridge Farms is drafted and <b>waits for your tap</b>.</span>
-                      <span class="ui-chat__srcs">
-                        <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Calendar</span>
-                        <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg>Draft to Ridge Farms</span>
-                      </span>
-                    </span>
-                  </div>
-                  <div class="ui-msg ui-msg--me">
-                    <span class="ui-msg__text">Good. I will read the draft now.</span>
-                  </div>
-                </div>
-                <div class="ui-chat__input">
-                  <span class="ui-chat__ph">Say it or type it</span>
-                  <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. CHIEF OF STAFF: hire two. Three cards on the painted card ground. -->
-  <section class="section" id="chief" aria-labelledby="chief-h" style="--hm: 2">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="chief-h">Your chief of staff. <span class="muted">He brings you only what needs you.</span></h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open m-nolift span-4">
-          <h3>Keeps the whole picture of your business</h3>
-          <p>Every conversation, quote, invoice and promise is kept in one place. Ask for any of them by name.</p>
-          <div class="panel" data-fx="painterly-landscape" data-fx-seed="11" data-fx-palette='{"bg":"#a3b0b6","accent":"#c49a6c"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"calm":0.2,"calmX":0.5,"calmY":0.8,"drift":0}' style="--calm-k:0%">
-            <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max: 380px; --ax: 24px; --ay: 40px; --ay-sm: 24px">
-              <div class="ui ui-panel ui-search" data-ui="search">
-                <div class="ui-search__field">
-                  <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-                  <span class="ui-search__q"><span data-search-q>delgado</span><i class="ui-search__caret"></i></span>
-                </div>
-                <div class="ui-search__group">Everything about Delgado</div>
-                <ul class="ui-search__list" data-search-list>
-                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Quote 119, <b>Delgado</b> dinner</span><span class="ui-search__m">Quote</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg></span><span class="ui-search__t"><b>Delgado</b> tasting, Thu 9:00</span><span class="ui-search__m">Calendar</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t">Re: cake stand, Ana <b>Delgado</b></span><span class="ui-search__m">Mail</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 12.5V5l5-2.5L13 5v7.5"/><path d="M6.5 12.5v-4h3v4"/></svg></span><span class="ui-search__t"><b>Delgado</b> deposit, $400 paid</span><span class="ui-search__m">Money</span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open m-nolift span-4">
-          <h3>Watches every customer, quote and invoice</h3>
-          <p>He watches for problems. A late invoice or a quiet quote is caught before it reaches you.</p>
-          <div class="panel" data-fx="painterly-landscape" data-fx-seed="23" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"calm":0.2,"calmX":0.5,"calmY":0.8,"drift":0}' style="--calm-k:0%">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 380px; --ax: 24px; --ay: calc(100% - 180px); --ay-sm: calc(100% - 180px)">
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Ridge Farms has not confirmed<time>now</time></span><span class="ui-note__body">Thursday delivery. A text is drafted.</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Invoice 2041 is 9 days late<time>8:05</time></span><span class="ui-note__body">Harper rehearsal dinner, $640</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Round Rock quote quiet 4 days<time>7:40</time></span><span class="ui-note__body">A reminder is set for Thursday</span></span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open m-nolift span-4">
-          <h3>Puts what needs you in order</h3>
-          <p>A morning brief opens the day. He wakes you only for money, a promise or a fire.</p>
-          <div class="panel" data-fx="painterly-landscape" data-fx-seed="37" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"calm":0.2,"calmX":0.5,"calmY":0.8,"drift":0}' style="--calm-k:0%">
-            <div class="stage"><div class="at-rise fit" style="--fit-max: 340px; --ax: 24px; --ay: 34px; --ay-sm: 24px">
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head">
-                  <div class="ui-title">Morning brief, 7:40</div>
-                  <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-checks-count>3 of 5</div>
-                </div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Two invoices drafted</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Saturday rota filled</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Permit renewal filed</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Approve the reply to Sam</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Price the cake stand</span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. MANAGEMENT TEAM: hire three. Two screens on the inverse ground; the line carries the colour in. -->
-  <section class="section g2 ground-inverse" id="team" aria-labelledby="team-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="team-h">Your full management team. <span class="muted">The money, the sales, the customers and the paperwork get done.</span></h2>
-          <p class="desk-only"><a class="link" href="#rule">See the rule he follows</a></p>
-        </div>
-        <div class="grid">
-          <!-- data-moment-block: the colour moment fades each picture in whole and never writes into its rows (a card loop keeps its rows from the markup) -->
-          <article class="card card--row m-nolift span-6" id="money">
-            <h3>Bills the customer and chases late invoices</h3>
-            <p>A yes on a quote becomes an invoice with a pay link. A late one gets a reminder you approve.</p>
-            <div class="panel panel--flush" data-moment-block>
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 380px; --ax: max(24px, 50% - 190px); --ay: max(36px, calc(50% - 104px)); --ay-sm: calc(100% - 180px)">
-                <div class="ui ui-notify" data-ui="notify">
-                  <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Invoice 2041 paid<time>9:12</time></span><span class="ui-note__body">Harper rehearsal dinner, $640 by card</span></span></li>
-                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Reminder ready for your tap<time>8:05</time></span><span class="ui-note__body">Invoice 2038, Brandt, 6 days late</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Invoice 2044 drafted<time>7:58</time></span><span class="ui-note__body">Delgado deposit, $400</span></span></li>
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row m-nolift span-6" id="sales">
-            <h3>Quotes from your prices</h3>
-            <p>Say the job out loud. The quote is drafted from your price list, and a missing price stays blank.</p>
-            <div class="panel panel--flush" data-moment-block>
-              <div class="stage stage--fade-b"><div class="at-corner to-edge fit" style="--fit-max: 440px; --ax: 32px; --ay: 36px; --ay-sm: 24px">
-                <div class="ui ui-doc" data-ui="doc">
-                  <article class="ui-doc__page">
-                    <div class="ui-doc__label">Quote 119, draft</div>
-                    <div class="ui-doc__title">Delgado anniversary dinner</div>
-                    <div class="ui-doc__text">Short rib dinner, 40 plates at $38. Two servers for 4 hours. Delivery and setup. Total so far <mark class="ui-doc__mark is-on">$1,925</mark>.</div>
-                    <div class="ui-doc__text"><mark class="ui-doc__mark" data-kind="Blank" data-msg="Not on your price list. Add a price." data-where="Price list, updated 2 Nov">Cake stand rental</mark> is not priced yet.</div>
-                    <div class="ui-doc__text">The Delgados get the quote when you approve it. A yes becomes an invoice with a pay link.</div>
-                  </article>
-                  <aside class="ui-doc__note ui-panel is-on" aria-live="off">
-                    <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>From your prices</span></div>
-                    <div class="ui-doc__msg" data-doc-msg>40 plates at $38, 2 servers at $40 an hour.</div>
-                    <div class="ui-doc__where" data-doc-where>Price list, updated 2 Nov</div>
-                  </aside>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row m-nolift span-6" id="customers">
-          <h3>Drafts every customer reply</h3>
-          <p>Each message gets an answer in your voice, with the facts from the file. You tap to send it.</p>
-          <div class="panel panel--flush" data-moment-block>
-            <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max: 400px; --ax: max(24px, 50% - 200px); --ay: 40px; --ay-sm: 24px">
-              <div class="ui ui-panel ui-chat" data-ui="chat">
-                <div class="ui-head">
-                  <span class="ui-avatar" data-tone="3" aria-hidden="true">SO</span>
-                  <div class="ui-title">Sam Ortiz</div>
-                  <span class="ui-spacer"></span>
-                </div>
-                <div class="ui-chat__body">
-                  <div class="ui-chat__day">Today, 8:26</div>
-                  <div class="ui-msg ui-msg--me">
-                    <span class="ui-msg__text">Can we move Saturday&rsquo;s pickup to 4:00? And is forty still fine?</span>
-                  </div>
-                  <div class="ui-msg ui-msg--bot">
-                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                    <span class="ui-msg__col"><span>Hey Sam, yes, 4:00 on Saturday works and forty is fine. I need the final headcount by Wednesday.</span></span>
-                  </div>
-                  <div class="ui-chat__day">Sent on your tap, 8:31</div>
-                  <div class="ui-msg ui-msg--me" data-chat-q>
-                    <span class="ui-msg__text">Thank you. Can two of the plates be gluten-free?</span>
-                  </div>
-                  <div class="ui-msg ui-msg--bot" data-chat-a>
-                    <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                    <span class="ui-msg__col">
-                      <span class="ui-chat__answer">Hey Sam, yes. <b>Two of the forty plates will be gluten-free.</b></span>
-                      <span class="ui-chat__srcs">
-                        <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Draft, waits for your tap</span>
-                      </span>
-                    </span>
-                  </div>
-                </div>
-                <div class="ui-chat__input">
-                  <span class="ui-chat__ph">Change the draft</span>
-                  <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row m-nolift span-6" id="paperwork">
-          <h3>Files the forms and the uploads</h3>
-          <p>He chases the paperwork and runs the web errands in a real browser: the portals, the forms and the uploads.</p>
-          <div class="panel panel--flush" data-moment-block>
-            <div class="stage stage--fade-br"><div class="at-corner wide" style="--w: 680px; --ax: 32px; --ay: 36px; --ay-sm: 24px">
-              <div class="ui ui-files" data-ui="files" data-reading="Filing {n} of {total}">
-                <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>12 documents filed</span></div>
-                <ul class="ui-files__grid">
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="/jarvis/assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Food permit renewal</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="/jarvis/assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Price list, November</span><span class="ui-file__kind">Excel</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="google-drive" src="/jarvis/assets/icons/google-drive.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Insurance certificate</span><span class="ui-file__kind">Google Drive</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="docx" src="/jarvis/assets/icons/docx.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Vendor form, Ridge Farms</span><span class="ui-file__kind">Word</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="quickbooks" src="/jarvis/assets/icons/quickbooks.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">October receipts</span><span class="ui-file__kind">QuickBooks</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="/jarvis/assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Signed contract</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="image" src="/jarvis/assets/icons/image.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Tasting photos, 12</span><span class="ui-file__kind">Images</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="google-sheets" src="/jarvis/assets/icons/google-sheets.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Staff hours, week 45</span><span class="ui-file__kind">Google Sheets</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="pdf" src="/jarvis/assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Sales tax filing, Q3</span><span class="ui-file__kind">PDF</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="google-docs" src="/jarvis/assets/icons/google-docs.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Catering terms</span><span class="ui-file__kind">Google Docs</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="xlsx" src="/jarvis/assets/icons/xlsx.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Inventory count</span><span class="ui-file__kind">Excel</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img data-icon="image" src="/jarvis/assets/icons/image.svg" alt="" width="24" height="24" loading="lazy"></span><span class="ui-file__name">Receipt scans, 9</span><span class="ui-file__kind">Images</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. TOOLS: the tools he works in, into Jarvis, out to the three hires. -->
-  <section class="section" id="tools" aria-labelledby="tools-h">
-    <div class="wrap">
-      <div class="grid">
-        <h2 class="span-5" id="tools-h">He works with the tools you use</h2>
-        <div class="span-6 start-7 stack-4">
-          <p class="muted">Google Calendar, Gmail, QuickBooks, Stripe, Slack and Jobber are the usual six. Access follows the scope you approve.</p>
-          <p class="muted">Connecting an account does not let him message a customer or move money. Each of those still waits for your tap.</p>
-        </div>
-      </div>
-      <div class="frame frame--lit fill tools__map" data-icon-base="/jarvis/assets/icons">
-        <div class="dg" data-diagram><script type="application/json">{"layout": "bowtie", "alt": "Gmail, Google Calendar, QuickBooks, Stripe and Slack feed Jarvis, and Jarvis works as your assistant, your chief of staff and your management team.", "sources": [{"label": "Gmail", "icon": "gmail", "sub": "Mail"}, {"label": "Google Calendar", "icon": "google-calendar", "sub": "Your day"}, {"label": "QuickBooks", "icon": "quickbooks", "sub": "Invoices"}, {"label": "Stripe", "icon": "stripe", "sub": "Payments"}, {"label": "Slack", "icon": "slack", "sub": "Your team"}], "core": {"label": "Jarvis"}, "targets": [{"label": "Assistant", "icon": "ui:calendar-check", "sub": "Business and life"}, {"label": "Chief of staff", "icon": "ui:list-checks", "sub": "What needs you"}, {"label": "Management team", "icon": "ui:briefcase", "sub": "The work done"}], "motion": {"cycle": 3.2}}</script></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. THE RULE: the statement, built in front of the visitor. -->
-  <section class="section statement" id="rule" aria-labelledby="rule-h" data-moment="letters-assemble">
-    <div class="wrap">
-      <h2 class="mo-la__type" id="rule-h">Nothing without your tap</h2>
-      <p class="mo-la__sub">Nothing is spent, sent or deleted until you approve it. Approve, and it goes now, from your business.</p>
-    </div>
-  </section>
-
-  <!-- 8. SETUP: an Omnia partner installs him with you. -->
-  <section class="section" id="setup" aria-labelledby="setup-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="setup-h">Setup in 4 steps with an Omnia partner. <span class="muted">Then one meeting a month to build the next thing.</span></h2>
-      </div>
-      <div class="grid fill">
-        <div class="span-5 stack-5 setup__steps">
-          <div class="stack-2"><h3>1. Choose the first handoff</h3><p>Together you pick the first job for Jarvis and the point where you review it.</p></div>
-          <div class="stack-2"><h3>2. Connect the agreed tools</h3><p>Only what you agreed to. Your rules, prices and tone shape his work.</p></div>
-          <div class="stack-2"><h3>3. Review the working result</h3><p>You check the first result. Omnia tunes it before it goes live.</p></div>
-          <div class="stack-2"><h3>4. Put it to work</h3><p>Omnia then ships one big build or two small ones each month.</p></div>
-        </div>
-        <figure class="frame frame--photo frame--fill span-6 start-7 setup__photo">
-          <img class="frame__img" src="/jarvis/assets/hires/setup-office-v2-1600.webp" srcset="/jarvis/assets/hires/setup-office-v2-960.webp 960w, /jarvis/assets/hires/setup-office-v2-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 840px" alt="A business owner and an Omnia partner sit side by side at a table in a small office and look at Jarvis on a laptop" width="1600" height="1600" loading="lazy">
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. QUESTIONS: the voice player beside the short answers. -->
-  <section class="section g2m" id="questions" aria-labelledby="questions-h">
-    <div class="wrap grid">
-        <div class="span-5 stack-5">
-          <h2 id="questions-h">Questions owners ask</h2>
-          <p>The short answers. The long ones come on the call.</p>
-          <div class="ui ui-panel ui-voices" id="voice" data-voices>
-            <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">One morning brief in two voices</div></div>
-            <a class="voices__row" href="/jarvis/assets/voice/ava-heart.mp3" data-voice="ava" data-stop="Stop Ava&rsquo;s voice"><span class="voices__disc" aria-hidden="true"><svg class="voices__go" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg><svg class="voices__halt" viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1" fill="currentColor"/></svg></span><span class="voices__name" data-voice-label>Play Ava&rsquo;s voice</span><svg class="voices__wave" viewBox="0 0 119 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0.0" y="7.2" width="1.6" height="9.6" rx=".8"/><rect x="3.5" y="5.0" width="1.6" height="14.1" rx=".8"/><rect x="7.0" y="1.7" width="1.6" height="20.6" rx=".8"/><rect x="10.5" y="5.8" width="1.6" height="12.4" rx=".8"/><rect x="14.0" y="5.5" width="1.6" height="13.1" rx=".8"/><rect x="17.5" y="6.7" width="1.6" height="10.7" rx=".8"/><rect x="21.0" y="8.3" width="1.6" height="7.3" rx=".8"/><rect x="24.5" y="5.4" width="1.6" height="13.2" rx=".8"/><rect x="28.0" y="4.3" width="1.6" height="15.3" rx=".8"/><rect x="31.5" y="2.8" width="1.6" height="18.3" rx=".8"/><rect x="35.0" y="8.6" width="1.6" height="6.8" rx=".8"/><rect x="38.5" y="7.2" width="1.6" height="9.5" rx=".8"/><rect x="42.0" y="9.2" width="1.6" height="5.6" rx=".8"/><rect x="45.5" y="2.7" width="1.6" height="18.6" rx=".8"/><rect x="49.0" y="3.8" width="1.6" height="16.5" rx=".8"/><rect x="52.5" y="8.8" width="1.6" height="6.3" rx=".8"/><rect x="56.0" y="1.2" width="1.6" height="21.7" rx=".8"/><rect x="59.5" y="1.3" width="1.6" height="21.4" rx=".8"/><rect x="63.0" y="4.1" width="1.6" height="15.8" rx=".8"/><rect x="66.5" y="4.5" width="1.6" height="15.1" rx=".8"/><rect x="70.0" y="8.3" width="1.6" height="7.3" rx=".8"/><rect x="73.5" y="9.8" width="1.6" height="4.3" rx=".8"/><rect x="77.0" y="5.2" width="1.6" height="13.5" rx=".8"/><rect x="80.5" y="9.4" width="1.6" height="5.1" rx=".8"/><rect x="84.0" y="8.3" width="1.6" height="7.4" rx=".8"/><rect x="87.5" y="8.1" width="1.6" height="7.9" rx=".8"/><rect x="91.0" y="9.8" width="1.6" height="4.5" rx=".8"/><rect x="94.5" y="5.8" width="1.6" height="12.4" rx=".8"/><rect x="98.0" y="6.0" width="1.6" height="11.9" rx=".8"/><rect x="101.5" y="2.4" width="1.6" height="19.2" rx=".8"/><rect x="105.0" y="6.9" width="1.6" height="10.2" rx=".8"/><rect x="108.5" y="4.2" width="1.6" height="15.5" rx=".8"/><rect x="112.0" y="5.5" width="1.6" height="13.0" rx=".8"/><rect x="115.5" y="4.0" width="1.6" height="15.9" rx=".8"/></svg><span class="voices__len">0:20</span></a>
-            <a class="voices__row" href="/jarvis/assets/voice/jarvis-liam.mp3" data-voice="jarvis" data-stop="Stop Jarvis&rsquo;s voice"><span class="voices__disc" aria-hidden="true"><svg class="voices__go" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg><svg class="voices__halt" viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1" fill="currentColor"/></svg></span><span class="voices__name" data-voice-label>Play Jarvis&rsquo;s voice</span><svg class="voices__wave" viewBox="0 0 119 24" preserveAspectRatio="none" aria-hidden="true"><rect x="0.0" y="6.8" width="1.6" height="10.4" rx=".8"/><rect x="3.5" y="6.9" width="1.6" height="10.2" rx=".8"/><rect x="7.0" y="2.4" width="1.6" height="19.2" rx=".8"/><rect x="10.5" y="7.4" width="1.6" height="9.2" rx=".8"/><rect x="14.0" y="5.4" width="1.6" height="13.2" rx=".8"/><rect x="17.5" y="7.6" width="1.6" height="8.8" rx=".8"/><rect x="21.0" y="6.2" width="1.6" height="11.5" rx=".8"/><rect x="24.5" y="1.2" width="1.6" height="21.5" rx=".8"/><rect x="28.0" y="9.1" width="1.6" height="5.9" rx=".8"/><rect x="31.5" y="6.0" width="1.6" height="12.0" rx=".8"/><rect x="35.0" y="8.1" width="1.6" height="7.8" rx=".8"/><rect x="38.5" y="6.8" width="1.6" height="10.3" rx=".8"/><rect x="42.0" y="1.0" width="1.6" height="22.0" rx=".8"/><rect x="45.5" y="7.0" width="1.6" height="9.9" rx=".8"/><rect x="49.0" y="4.5" width="1.6" height="14.9" rx=".8"/><rect x="52.5" y="7.3" width="1.6" height="9.4" rx=".8"/><rect x="56.0" y="3.4" width="1.6" height="17.1" rx=".8"/><rect x="59.5" y="6.0" width="1.6" height="12.0" rx=".8"/><rect x="63.0" y="8.4" width="1.6" height="7.1" rx=".8"/><rect x="66.5" y="6.1" width="1.6" height="11.8" rx=".8"/><rect x="70.0" y="7.3" width="1.6" height="9.3" rx=".8"/><rect x="73.5" y="2.8" width="1.6" height="18.3" rx=".8"/><rect x="77.0" y="5.0" width="1.6" height="14.1" rx=".8"/><rect x="80.5" y="8.2" width="1.6" height="7.5" rx=".8"/><rect x="84.0" y="3.9" width="1.6" height="16.1" rx=".8"/><rect x="87.5" y="7.8" width="1.6" height="8.4" rx=".8"/><rect x="91.0" y="5.4" width="1.6" height="13.2" rx=".8"/><rect x="94.5" y="8.0" width="1.6" height="8.0" rx=".8"/><rect x="98.0" y="6.3" width="1.6" height="11.4" rx=".8"/><rect x="101.5" y="2.9" width="1.6" height="18.2" rx=".8"/><rect x="105.0" y="7.0" width="1.6" height="10.1" rx=".8"/><rect x="108.5" y="3.2" width="1.6" height="17.5" rx=".8"/><rect x="112.0" y="3.2" width="1.6" height="17.6" rx=".8"/><rect x="115.5" y="4.7" width="1.6" height="14.6" rx=".8"/></svg><span class="voices__len">0:16</span></a>
-            <p class="voices__note">You choose the voice he uses. Both voices are synthetic.</p>
-            <p class="voices__status" role="status" data-voice-status></p>
-          </div>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Is Jarvis for my kind of business?</h3><p>Yes, if you own a small business. The three hires do the same jobs in a café, a dental office, a shop or a plumbing company.</p></div>
-          <div class="faq__item"><h3>What can Jarvis do without asking me?</h3><p>He reads, drafts, files and reminds. He does not spend, send or delete until you tap.</p></div>
-          <div class="faq__item"><h3>What happens when I decline what Jarvis drafted?</h3><p>Nothing goes out, and he keeps the draft.</p></div>
-          <div class="faq__item"><h3>How long does it take to install Jarvis?</h3><p>The first month. An Omnia partner does the install with you while you keep running the business.</p></div>
-          <div class="faq__item"><h3>Who owns what Omnia builds for my business?</h3><p>You do. Every tool, connection and piece of data is yours. If you leave, it goes with you.</p></div>
-        </div>
-    </div>
-  </section>
-
-  <!-- 11. START: the request. A name, an industry, an email, the choice of a call or an email, and a cell for a call. -->
-  <section class="section section--contact" id="start" aria-labelledby="start-h">
-    <div class="wrap">
-      <div class="grid fill">
-        <div class="span-5 split-col">
-          <h2 id="start-h">Request a call or email for your business</h2>
-          <p class="t-lead">Omnia calls or emails you back. <span class="desk-only">A few details are enough, and you don&rsquo;t need an account or a card.</span></p>
-          <p class="desk-only">On the call, you and an Omnia partner pick the first job for Jarvis.</p>
-          <figure class="frame frame--photo start__photo">
-            <img class="frame__img" src="/jarvis/assets/hires/start-office-v2-1200.webp" srcset="/jarvis/assets/hires/start-office-v2-720.webp 720w, /jarvis/assets/hires/start-office-v2-1200.webp 1200w" sizes="(max-width: 1023px) 480px, 640px" alt="A business owner stands at the office window on the phone, with a laptop, a notebook and keys on the desk" width="1200" height="1500" loading="lazy">
-          </figure>
-        </div>
-        <div class="span-6 start-7 start__panel">
-          <p class="start__mark"><img src="/jarvis/assets/brand/mark-purple-black.svg" alt="" width="28" height="28" loading="lazy">Jarvis, installed by Omnia AI Intelligence</p>
-          <form class="form" id="handoff" action="/api/handoff" method="post" data-endpoint="/api/handoff" data-sent="Your request is in. Omnia will call you." data-sent-call="Your request is in. Omnia will call you." data-sent-email="Your request is in. Omnia will email you." data-failed="Your request did not send. Try again in a minute, or email team@getoios.com." novalidate>
-            <div class="field field--full"><label for="f-name">Your name</label>
-              <input id="f-name" name="fullName" type="text" maxlength="120" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field__error" id="f-name-err" hidden>Write your name.</p></div>
-            <div class="field field--full"><label for="f-industry">Industry</label>
-              <input id="f-industry" name="industry" type="text" maxlength="120" autocomplete="off" required aria-describedby="f-industry-err">
-              <p class="field__error" id="f-industry-err" hidden>Write your industry, like bakery or dental office.</p></div>
-            <div class="field field--full"><label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" maxlength="200" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-              <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@business.com.</p></div>
-            <fieldset class="reply field--full">
-              <legend>How should Omnia answer?</legend>
-              <div class="reply__row">
-                <label class="reply__opt"><input type="radio" name="reply" value="call" checked><span>Call me</span></label>
-                <label class="reply__opt"><input type="radio" name="reply" value="email"><span>Email me</span></label>
-              </div>
-            </fieldset>
-            <!-- no "required" here: with no script a hidden required field blocks the form. door.js asks for it for a call, and the server does too. -->
-            <div class="field field--full reply__cell"><label for="f-phone">Cell</label>
-              <input id="f-phone" name="phoneNumber" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
-              <p class="field__error" id="f-phone-err" hidden>Write a cell number so Omnia can call you back.</p></div>
-            <input type="hidden" name="interest" value="">
-            <p class="hp" hidden><label>Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label></p>
-            <div class="btn-row"><button class="btn btn--primary btn--xl" type="submit">Request a call or email</button></div>
-            <p class="form__status" role="status" data-form-status></p>
-            <p class="form__sent" id="sent" tabindex="-1">Your request is in. Omnia will call or email you.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer closing g2m footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Put three hires to work</h2><p class="t-lead">A call or an email with Omnia starts it.</p></div>
-        <a class="btn btn--primary btn--xl" href="#start">Request a call or email<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <p class="close__word" aria-hidden="true">Jarvis</p>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top" aria-label="Jarvis, back to the top"><img src="/jarvis/assets/brand/mark-purple-white.svg" alt="" width="24" height="24" loading="lazy"></a>
-          <p class="footer__lede">Three hires in one, installed by Omnia AI Intelligence.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#today">Today&rsquo;s list</a></li><li><a href="#assistant">Assistant</a></li><li><a href="#chief">Chief of staff</a></li><li><a href="#team">Management team</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Tools</h3><ul><li><a href="#tools">Tools he works in</a></li><li><a href="#rule">The rule</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Setup</h3><ul><li><a href="#setup">Setup steps</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#questions">Questions</a></li><li><a href="mailto:team@getoios.com">team@getoios.com</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Omnia AI Intelligence</span>
-        <span><a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a> &nbsp; <a href="/sms">Texting</a></span>
-        <span>OIOS by Omnia AI Intelligence. Product names and logos are trademarks of their owners.</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script type="module" src="/jarvis/assets/system.js"></script>
-<script type="module" src="/jarvis/assets/motion/motion.js"></script>
-<script type="module" src="/jarvis/assets/layout/layout.js"></script>
-<script type="module" src="/jarvis/assets/diagrams/mount.js"></script>
-<script src="/jarvis/door.js?v=2" defer></script>
-</body>
-</html>
+  </body></html
+>
