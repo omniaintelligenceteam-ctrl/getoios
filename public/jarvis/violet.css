@@ -1393,3 +1393,17 @@ body {
   opacity: 0.7;
   cursor: wait;
 }
+
+/* The mark is the real OIOS logo; the old drawn swirl strokes stay hidden. */
+.brand svg,
+#network .hub svg {
+  stroke: none;
+}
+.brand svg path[stroke-width],
+#network .hub svg path[stroke-width] {
+  display: none;
+}
+#network .hub svg {
+  width: 44%;
+  height: 44%;
+}
