@@ -50,7 +50,7 @@ test.describe('Navigation: old page addresses open the front door', () => {
     expect(answer.headers()['location']).toBe('/?utm_source=test')
     await page.goto('/about?utm_source=test')
     await expect(page).toHaveURL('/?utm_source=test')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('You run the work. Jarvis runs the rest.')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Three hires. One Jarvis.')
   })
 
   test('a redirect keeps the query string of the old address', async ({ request }) => {

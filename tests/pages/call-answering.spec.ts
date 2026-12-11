@@ -50,7 +50,7 @@ function pageRoutes(dir = join(process.cwd(), 'src', 'app'), route = ''): string
 const ROUTES = [...new Set(['/', ...pageRoutes()])].sort()
 
 /** The business switch on / rewrites the whole sample day, so each day is read. */
-const SAMPLE_DAYS = ['cafe', 'dental', 'shop', 'plumbing']
+const SAMPLE_DAYS = ['Outdoor lighting', 'Café', 'Dental office', 'Retail shop', 'Plumber']
 
 type Surface = { surface: string; text: string }
 
@@ -75,6 +75,9 @@ async function readSurfaces(page: Page): Promise<Surface[]> {
     })
     document.querySelectorAll('textarea[placeholder], input[placeholder]').forEach((el) => {
       out.push({ surface: `placeholder ${el.getAttribute('name') || ''}`, text: el.getAttribute('placeholder') || '' })
+    })
+    document.querySelectorAll('textarea').forEach((el) => {
+      out.push({ surface: 'draft', text: el.value })
     })
     return out
   })
@@ -102,20 +105,17 @@ test.describe('No call-answering claims', () => {
     test(`/ sample day "${day}", approved or declined, makes no call-answering claim`, async ({ page }) => {
       await page.goto('/')
       await expect(page.locator('html[data-ready]')).toHaveCount(1, { timeout: 15_000 })
-      await page.locator(`input[name="biz"][value="${day}"]`).check()
-      await page.waitForTimeout(400)
+      await page.locator('#industries').getByRole('button', { name: day }).click()
       const found: string[] = []
-      // the list opens one item at a time: pick the item, then tap its card
-      const tapScene = async (scene: string, hook: string) => {
-        await page.locator(`#today [data-pick="${scene}"]`).click()
-        await page.locator(`#today [data-item="${scene}"] [${hook}]`).click()
-      }
-      for (const tap of ['data-approve', 'data-decline']) {
-        for (const scene of ['s1', 's2', 's3']) await tapScene(scene, tap)
-        for (const { surface, text } of await readSurfaces(page)) {
-          for (const hit of claims(text)) found.push(`${tap} ${surface}: "${hit}"`)
+      for (const action of ['approve', 'save']) {
+        for (let i = 0; i < 3; i++) {
+          await page.locator('#queue button').nth(i).click()
+          await page.locator('#' + action).click()
+          for (const { surface, text } of await readSurfaces(page)) {
+            for (const hit of claims(text)) found.push(`${action} ${i} ${surface}: "${hit}"`)
+          }
+          await page.locator('#reopen').click()
         }
-        for (const scene of ['s1', 's2', 's3']) await tapScene(scene, 'data-undo')
       }
       expect(found).toEqual([])
     })

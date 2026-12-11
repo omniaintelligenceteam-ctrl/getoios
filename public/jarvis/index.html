@@ -9,6 +9,7 @@
     <meta
       name="description"
       content="Jarvis is your assistant for your business and your life, your chief of staff, and your full management team. Omnia AI Intelligence installs him, and nothing is spent, sent or deleted without your tap." />
+    <link rel="preload" as="font" type="font/woff2" href="/jarvis/assets/fonts/inter.woff2" crossorigin />
     <link rel="canonical" href="https://getoios.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OIOS by Omnia AI Intelligence" />
@@ -40,7 +41,7 @@
     <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#08090b" />
+    <meta name="theme-color" content="#030518" />
     <meta name="site-kind" content="software" />
     <meta name="page-type" content="software" />
     <script type="application/ld+json">
@@ -77,369 +78,282 @@
           }
         ]
       }</script
-    ><link rel="stylesheet" href="/jarvis/violet.css" /><script
-      defer
-      src="/jarvis/violet.js"
-    ></script></head
-  ><body id="top">
-    <a class="skip" href="#main">Skip to content</a
-    ><noscript
-      ><style>
-        #listen,
-        .menu,
-        .signal,
-        #desk,
-        #demoNote,
-        #network,
-        .example,
-        #players,
-        .choices,
-        #rule canvas,
-        section[aria-label] {
-          display: none !important;
-        }
-        header nav {
-          display: none !important;
-        }
-        #handoff:has([value="email"]:checked) #phone {
-          display: none;
-        }
-        .fallbackSent {
-          display: none;
-        }
-        #sent:target + noscript .fallbackSent {
-          display: block;
-        }
-      </style></noscript
-    ><div class="wrap"
-      ><header
-        ><a class="brand" href="#top"
-          ><svg viewBox="0 0 600 600" id="mark" role="img" aria-label="OIOS"><g transform="translate(35 35) scale(1.0)"><path fill="#FFFFFF" fill-rule="evenodd" d="M256.000,522.335 C223.408,517.936 198.337,505.823 177.412,484.365 C152.918,459.247 137.983,427.067 132.928,388.513 C131.394,376.814 132.273,345.463 134.467,333.624 C137.084,319.500 146.028,291.776 148.966,288.677 C149.396,288.224 151.530,291.160 153.710,295.201 C170.586,326.487 189.917,348.226 216.000,365.249 C242.301,382.415 272.047,393.410 304.518,397.969 C324.724,400.806 342.745,401.485 360.000,400.061 C418.722,395.214 466.985,376.019 512.176,339.538 L517.852,334.956 L515.314,343.228 C504.289,379.160 482.422,414.579 453.035,444.103 C411.853,485.477 366.016,509.925 309.500,520.660 C301.605,522.160 263.534,523.351 256.000,522.335 Z M175.000,511.070 C94.326,487.128 20.612,408.684 3.907,329.000 C0.637,313.402 0.856,294.086 4.457,280.500 C16.125,236.485 63.205,193.386 123.516,171.511 C154.066,160.430 182.709,155.117 216.436,154.278 L238.371,153.731 L223.043,168.616 C165.203,224.779 132.158,280.067 122.403,337.000 C118.186,361.609 119.215,391.864 125.060,415.116 C134.838,454.017 154.201,485.317 183.930,510.280 C189.375,514.852 188.118,514.963 175.000,511.070 Z M324.677,388.167 L319.854,387.500 L327.003,381.556 C338.324,372.145 354.429,354.707 361.050,344.693 C373.416,325.988 383.460,301.250 388.534,277.000 C392.172,259.611 393.106,225.921 390.538,204.770 C383.417,146.138 361.345,88.035 331.916,50.453 C316.903,31.281 295.879,12.895 279.645,4.742 L272.791,1.300 L278.287,0.654 C285.228,-0.162 310.526,1.503 323.000,3.596 C366.676,10.925 405.803,29.224 439.131,57.906 C477.311,90.765 506.723,137.179 520.378,186.118 C526.370,207.597 528.783,222.750 529.674,244.500 C531.138,280.252 522.251,304.340 498.557,328.846 C470.232,358.141 425.200,379.092 374.692,386.474 C362.893,388.198 332.372,389.232 324.677,388.167 Z" /><path fill="#762BEE" fill-rule="evenodd" d="M0.468,238.000 C4.876,187.446 30.128,132.068 67.727,90.500 C104.460,49.888 152.977,22.006 202.467,13.066 C250.113,4.458 287.408,17.639 318.284,53.996 C347.755,88.700 371.262,145.544 378.455,199.500 C379.189,205.000 379.601,209.698 379.371,209.940 C379.142,210.181 378.219,209.331 377.322,208.049 C372.958,201.819 359.174,187.665 351.302,181.332 C319.043,155.378 284.947,143.902 235.500,142.355 C171.575,140.357 103.345,159.257 55.184,192.303 C35.948,205.502 15.212,225.090 2.158,242.394 L-0.186,245.500 L0.468,238.000 Z" /></g></svg>Jarvis</a
-        ><nav id="nav" aria-label="Main"
-          ><a href="#today">Product</a><a href="#tools">Integrations</a
-          ><a href="#setup">How it works</a><a href="#questions">FAQ</a></nav
-        ><a class="btn" href="#start">Request a call <i data-i="up"></i></a
-        ><button
-          class="menu"
-          aria-label="Toggle navigation"
-          aria-controls="nav"
-          aria-expanded="false"
-          ><i data-i="menu"></i></button
-      ></header>
-      <main id="main"
-        ><div class="copy"
-          ><div class="eyebrow">AI chief of staff for small business</div
-          ><h1 id="hero-h"
-            >You run the work. <span>Jarvis runs the rest.</span></h1
-          ><p
-            >Talk to Jarvis. He manages your calendar, follows up with leads,
-            and prepares quotes and invoices. You approve what goes out.</p
-          ><div class="actions"
-            ><a class="btn gold" href="#start"
-              >Hire Jarvis <i data-i="arrow"></i></a
-            ><button class="btn" id="listen"></button></div
-          ><audio
-            preload="none"
-            src="/jarvis/assets/voice/jarvis-liam.mp3"
-          ></audio
-        ></div>
-        <div class="stage"
-          ><img class="core" alt="" src="/jarvis/violet-core.webp" /><div
-            class="pulse"
-          ></div
-          ><button class="signal" id="motion"
-            ><span class="dot"></span>Jarvis &nbsp; / &nbsp;
-            <span id="status">Standby</span
-            ><span id="toggle"></span></button></div
-      ></main>
-      <section aria-label="Explore the three roles"></section
-    ></div>
-    <dialog
-      ><button aria-label="Close" onclick="this.parentElement.close()">×</button
-      ><small>Jarvis in action · Example</small><h2></h2><p></p
-      ><a class="btn gold">Explore this role <i data-i="arrow"></i></a
-    ></dialog>
+    ><link rel="stylesheet" href="/jarvis/afterglow.css" />
+    <script defer src="/jarvis/afterglow.js"></script>
+    <noscript>
+      <style>
+        .glass, .listen, .menu, #product-menu, #today, #voice, #example, #contact .close, .closing .contact-link { display:none }
+        #contact { position:static; display:block; margin:0 auto 40px; max-height:none }
+        .closing { padding-bottom:36px }
+        #handoff:has([value=email]:checked) #phone { display:none }
+        #sent:target::before { content:"Your request is in. Omnia will be in touch." }
+        #nav #product-links, #nav #product-links[hidden] { display:none!important }
+        .logos button, .roles button { pointer-events:none }
+      </style>
+    </noscript>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6.2 4.9A1.6 1.6 0 0 1 8.6 3.5l12 7.1a1.6 1.6 0 0 1 0 2.8l-12 7.1a1.6 1.6 0 0 1-2.4-1.4Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.8" stroke-linecap="round" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="lines" viewBox="0 0 24 24"><path d="M2.5 8h19M2.5 16h19"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4M6 6v12M10 2v20M14 7v10M18 4v16M22 10v4" stroke-width="2.5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M10.8 1c.4-.7 1.5-.7 1.9 0l1.6 5.8a5.4 5.4 0 0 0 3.6 3.4l4.9 1.3c.9.2.9 1.4 0 1.7l-5.1 1.4a5.3 5.3 0 0 0-3.5 3.6L12.8 23c-.3.9-1.6.9-1.9 0l-1.4-4.9A5.3 5.3 0 0 0 6 14.5l-5-1.4c-1-.2-1-1.5 0-1.7L6 10a5.3 5.3 0 0 0 3.6-3.6Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.3"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></symbol>
+<symbol id="bill" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8M8 16h5"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="secure" viewBox="0 0 24 24"><path d="M12 2c-2 1.6-5 2.8-9 3v5c0 6 4 10 9 12 5-2 9-6 9-12V5c-4-.2-7-1.4-9-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></symbol>
 
-    <div id="rest">
-      <div id="today" class="block"
-        ><div class="wrap center">
-          <small>Interactive demo</small
-          ><h2>Your morning, <span>ready for review.</span></h2>
-          <p
-            >Pick a business and open a task. Jarvis has already drafted the
-            reply. Edit it, approve it, or keep it for later.</p
-          >
-          <noscript
-            ><p
-              >Jarvis prepares quotes, replies and reminders. You decide what
-              goes out. Enable JavaScript to try the interactive demo.</p
-            ></noscript
-          ><div
-            id="industries"
-            class="row"
-            aria-label="Sample businesses"
-          ></div>
-          <noscript
-            ><h3>Example morning brief</h3
-            ><p
-              >Alex needs a walkthrough time, Jordan’s estimate is ready to
-              review, and invoice 2041 needs a follow-up. Jarvis has prepared
-              all three replies for your approval.</p
-            ></noscript
-          ><div id="desk" class="box"
-            ><div class="bar row between"
-              ><strong id="business"></strong
-              ><div class="row"
-                ><span class="sub" id="pending" aria-live="polite"></span
-                ><button class="minor" id="reset">Reset demo</button></div
-              ></div
-            ><div class="workspace"
-              ><div id="queue"></div><div id="draft"></div></div
-          ></div>
-          <p id="demoNote" class="sub"
-            >Sample data only. Nothing you approve here gets sent.</p
-          >
-        </div></div
-      >
-      <div id="jobs" class="block"
-        ><div class="wrap split"
-          ><div
-            ><small>Three roles, one Jarvis</small
-            ><h2>From your calendar <span>to your cash flow.</span></h2
-            ><p>See how Jarvis handles a day at a landscape lighting company.</p
-            ><div class="choices"></div></div
-          ><div class="box example" aria-live="polite"></div></div
-      ></div>
-      <div id="voice" class="block"
-        ><div class="wrap split"
-          ><div
-            ><small>Voice briefing</small
-            ><h2>Start the day <span>hands-free.</span></h2
-            ><p
-              >Listen to the same morning brief in two voices. Pick the one
-              you’d like to hear on the way to your first job.</p
-            ></div
-          ><div
-            ><noscript
-              ><a href="/jarvis/assets/voice/jarvis-liam.mp3"
-                >Listen to Jarvis</a
-              >
-              ·
-              <a href="/jarvis/assets/voice/ava-heart.mp3"
-                >Listen to Ava</a
-              ></noscript
-            ><div id="players"></div
-            ><p class="sub">Both samples use synthetic voices.</p
-            ><audio
-              id="ava"
-              preload="metadata"
-              src="/jarvis/assets/voice/ava-heart.mp3"
-            ></audio></div></div
-      ></div>
-      <div id="tools" class="block"
-        ><div class="wrap center"
-          ><small>Integrations</small
-          ><h2>Keep the tools <span>you already use.</span></h2
-          ><p
-            >Choose which accounts Jarvis can access. Select a tool to see how
-            it fits into your day.</p
-          >
-          <div id="network"
-            ><svg
-              class="wire"
-              viewBox="0 0 800 244"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M180 34C330 34 295 122 400 122S470 34 620 34M180 122H620M180 210C330 210 295 122 400 122S470 210 620 210"
-              /></svg
-            ><div class="hub"></div></div
-          ><p id="integration" aria-live="polite"></p></div
-      ></div>
-      <div id="rule" class="block center"
-        ><div class="wrap"
-          ><small>Owner approval</small
-          ><h2>You have <span>the final say.</span></h2
-          ><p
-            >Jarvis can read, organize, and draft on his own. He waits for your
-            approval before sending a message, spending money, or deleting
-            anything.</p
-          ></div
-        ><svg
-          id="silk"
-          viewBox="0 0 1440 200"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        ></svg
-      ></div>
-      <div id="setup" class="block"
-        ><div class="wrap split"
-          ><div
-            ><small>How it works</small
-            ><h2>Built around <span>your business.</span></h2
-            ><p
-              >An Omnia partner sets up Jarvis with you in the first month. Then
-              you meet monthly to decide what to hand off next.</p
-            ><a href="#start" class="link">Talk to Omnia →</a></div
-          >
-          <ol id="steps"
-            ><li
-              ><h3>Choose the first task</h3
-              ><p
-                >Start with a job you repeat every week, like following up on
-                open estimates. Decide where you want to review the work.</p
-              ></li
-            ><li
-              ><h3>Connect your accounts</h3
-              ><p
-                >Omnia connects the tools you approve and sets up Jarvis with
-                your prices, policies, and writing style.</p
-              ></li
-            ><li
-              ><h3>Check the first result</h3
-              ><p
-                >Review a real example together. Your partner adjusts the
-                details before you put Jarvis to work.</p
-              ></li
-            ><li
-              ><h3>Expand each month</h3
-              ><p
-                >Pick the next priority. Omnia builds one larger addition or two
-                smaller ones each month.</p
-              ></li
-            ></ol
-          ></div
-        ></div
-      >
-      <div id="questions" class="block"
-        ><div class="wrap split"
-          ><div
-            ><small>FAQ</small><h2>Questions <span>owners ask.</span></h2
-            ><a class="link" href="mailto:team@getoios.com"
-              >Email the team →</a
-            ></div
-          ><div>
-            <details open
-              ><summary>Will Jarvis work for my kind of business?</summary
-              ><p
-                >Jarvis is built for small-business owners. A contractor might
-                start with estimates, a café with catering requests, and a
-                dental office with scheduling. Your first conversation with
-                Omnia helps identify the best fit.</p
-              ></details
-            >
-            <details
-              ><summary>What can Jarvis do on his own?</summary
-              ><p
-                >He can read the accounts you connect, prepare drafts, organize
-                files, and flag reminders. Sending, spending, and deleting
-                require your approval.</p
-              ></details
-            >
-            <details
-              ><summary>What if I decline a draft?</summary
-              ><p>Jarvis keeps it for later. Nothing goes out.</p></details
-            >
-            <details
-              ><summary>How long does setup take?</summary
-              ><p
-                >Your Omnia partner works with you during the first month to
-                connect your tools, test the first task, and put it into use.</p
-              ></details
-            >
-            <details
-              ><summary>Who owns what Omnia builds?</summary
-              ><p
-                >You own the tools, connections, and data Omnia builds or
-                organizes for your business. You can take them with you if you
-                leave.</p
-              ></details
-            >
-          </div></div
-        ></div
-      >
-      <div id="start" class="block"
-        ><div class="wrap split"
-          ><div
-            ><small>Hire Jarvis</small
-            ><h2>What would you <span>hand off first?</span></h2
-            ><p
-              >Request a call or email. An Omnia partner will help you choose
-              the first job for Jarvis. No account or credit card required.</p
-            ></div
-          >
-          <form id="handoff" class="box" action="/api/handoff" method="post">
-            <input type="hidden" name="interest" /><label hidden
-              >Company<input
-                name="company"
-                tabindex="-1"
-                autocomplete="off" /></label
-            ><label
-              >Your name<input
-                autocomplete="name"
-                required
-                name="fullName"
-                maxlength="120"
-                pattern=".*\S.*" /></label
-            ><label
-              >Industry<input
-                required
-                name="industry"
-                maxlength="120"
-                pattern=".*\S.*" /></label
-            ><label
-              >Email<input
-                required
-                name="email"
-                autocomplete="email"
-                type="email"
-                maxlength="200"
-            /></label>
-            <fieldset
-              ><legend>How should we reach you?</legend
-              ><label
-                ><input name="reply" type="radio" value="call" checked />Call
-                me</label
-              ><label
-                ><input name="reply" type="radio" value="email" />Email
-                me</label
-              ></fieldset
-            >
-            <label id="phone"
-              >Phone number<input
-                name="phoneNumber"
-                type="tel"
-                autocomplete="tel"
-                maxlength="40"
-                pattern="(?:[^0-9]*[0-9]){7,15}[^0-9]*"
-            /></label>
-            <button class="btn gold">Request a call or email →</button
-            ><div id="sent" tabindex="-1" role="status"></div
-            ><noscript
-              ><p class="fallbackSent"
-                >Your request is in. Omnia will be in touch.</p
-              ></noscript
-            ></form
-          ></div
-        ></div
-      >
-      <footer id="contact" class="wrap"
-        ><div class="row between"
-          ><a class="brand" href="#top">Jarvis</a
-          ><div class="links"
-            ><a href="#today">Product</a><a href="#voice">Voices</a
-            ><a href="#tools">Integrations</a><a href="#setup">Setup</a
-            ><a href="#questions">FAQ</a><a href="#start">Hire Jarvis</a></div
-          ></div
-        ><div class="legal row between"
-          ><span class="sub">© 2026 Omnia AI Intelligence</span
-          ><div class="links"
-            ><a href="/privacy">Privacy</a><a href="/terms">Terms</a
-            ><a href="/sms">Texting</a><a href="#top">Back to top ↑</a></div
-          ></div
-        ></footer
-      >
+</defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="mast">
+  <div class="wrap navbar">
+    <a href="#top" class="brand" aria-label="Jarvis home"><svg viewBox="34 32 532 532" aria-hidden="true"><g transform="translate(35 35) scale(1.0)"><path fill="#fffafa" fill-rule="evenodd" d="M256.000,522.335 C223.408,517.936 198.337,505.823 177.412,484.365 C152.918,459.247 137.983,427.067 132.928,388.513 C131.394,376.814 132.273,345.463 134.467,333.624 C137.084,319.500 146.028,291.776 148.966,288.677 C149.396,288.224 151.530,291.160 153.710,295.201 C170.586,326.487 189.917,348.226 216.000,365.249 C242.301,382.415 272.047,393.410 304.518,397.969 C324.724,400.806 342.745,401.485 360.000,400.061 C418.722,395.214 466.985,376.019 512.176,339.538 L517.852,334.956 L515.314,343.228 C504.289,379.160 482.422,414.579 453.035,444.103 C411.853,485.477 366.016,509.925 309.500,520.660 C301.605,522.160 263.534,523.351 256.000,522.335 Z M175.000,511.070 C94.326,487.128 20.612,408.684 3.907,329.000 C0.637,313.402 0.856,294.086 4.457,280.500 C16.125,236.485 63.205,193.386 123.516,171.511 C154.066,160.430 182.709,155.117 216.436,154.278 L238.371,153.731 L223.043,168.616 C165.203,224.779 132.158,280.067 122.403,337.000 C118.186,361.609 119.215,391.864 125.060,415.116 C134.838,454.017 154.201,485.317 183.930,510.280 C189.375,514.852 188.118,514.963 175.000,511.070 Z M324.677,388.167 L319.854,387.500 L327.003,381.556 C338.324,372.145 354.429,354.707 361.050,344.693 C373.416,325.988 383.460,301.250 388.534,277.000 C392.172,259.611 393.106,225.921 390.538,204.770 C383.417,146.138 361.345,88.035 331.916,50.453 C316.903,31.281 295.879,12.895 279.645,4.742 L272.791,1.300 L278.287,0.654 C285.228,-0.162 310.526,1.503 323.000,3.596 C366.676,10.925 405.803,29.224 439.131,57.906 C477.311,90.765 506.723,137.179 520.378,186.118 C526.370,207.597 528.783,222.750 529.674,244.500 C531.138,280.252 522.251,304.340 498.557,328.846 C470.232,358.141 425.200,379.092 374.692,386.474 C362.893,388.198 332.372,389.232 324.677,388.167 Z" /><path fill="#ff956f" fill-rule="evenodd" d="M0.468,238.000 C4.876,187.446 30.128,132.068 67.727,90.500 C104.460,49.888 152.977,22.006 202.467,13.066 C250.113,4.458 287.408,17.639 318.284,53.996 C347.755,88.700 371.262,145.544 378.455,199.500 C379.189,205.000 379.601,209.698 379.371,209.940 C379.142,210.181 378.219,209.331 377.322,208.049 C372.958,201.819 359.174,187.665 351.302,181.332 C319.043,155.378 284.947,143.902 235.500,142.355 C171.575,140.357 103.345,159.257 55.184,192.303 C35.948,205.502 15.212,225.090 2.158,242.394 L-0.186,245.500 L0.468,238.000 Z" /></g></svg>Jarvis</a>
+    <nav id="nav" aria-label="Main">
+      <div class="navgroup">
+        <button id="product-menu" aria-controls="product-links" aria-expanded="false">Product <svg class="icon"><use href="#down"/></svg></button>
+        <div id="product-links" hidden>
+          <a href="#jobs">What Jarvis does</a>
+          <a href="#today">Interactive demo</a>
+          <a href="#voice">Voice samples</a>
+        </div>
+      </div>
+      <a href="#tools">Integrations</a>
+      <a href="#setup">How it works</a>
+      <a href="#questions">FAQ</a>
+    </nav>
+    <a href="#start" class="btn primary small contact-link">Request a call <svg class="icon"><use href="#up"/></svg></a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="icon"><use href="#lines"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<section class="night" id="afterglow" aria-labelledby="night-title">
+  <div class="scenery">
+    <img alt="" id="landscape" fetchpriority="high" src="/jarvis/afterglow.webp">
+    <button type="button" class="glass" aria-label="Pause orb animation" title="Pause orb animation"><canvas aria-hidden="true" id="liquid"></canvas><span><svg class="icon"><use href="#pause"/></svg></span></button>
+  </div>
+  <div class="night-copy">
+    <div class="overline"><i></i>AI for small business</div>
+    <h1 id="night-title">Three hires. <br><span>One Jarvis.</span></h1>
+    <p>Your personal assistant, chief of staff, and management team in one. Jarvis handles the details. You make the decisions.</p>
+    <div class="actions">
+      <a href="#start" class="btn primary contact-link">Hire Jarvis <svg class="icon"><use href="#up"/></svg></a>
+      <button class="listen night-player" data-track="0" aria-label="Play Jarvis voice sample">
+        <span class="play"><svg class="icon"><use href="#play"/></svg></span><span class="trackname">Hear Jarvis</span>
+        <span class="waveform" aria-hidden="true"><i style="--h:0.125"></i><i style="--h:0.250"></i><i style="--h:0.500"></i><i style="--h:0.375"></i><i style="--h:0.750"></i><i style="--h:0.958"></i><i style="--h:0.500"></i><i style="--h:0.208"></i><i style="--h:0.292"></i><i style="--h:0.500"></i><i style="--h:0.250"></i><i style="--h:0.125"></i><i style="--h:0.250"></i><i style="--h:0.708"></i><i style="--h:0.500"></i><i style="--h:0.333"></i><i style="--h:0.875"></i><i style="--h:1.000"></i><i style="--h:0.625"></i><i style="--h:0.500"></i><i style="--h:0.250"></i><i style="--h:0.167"></i><i style="--h:0.417"></i><i style="--h:0.458"></i><i style="--h:0.250"></i><i style="--h:0.708"></i><i style="--h:0.500"></i><i style="--h:0.667"></i><i style="--h:0.208"></i><i style="--h:0.125"></i></span>
+      </button>
     </div>
-  </body></html
->
+  </div>
+</section>
+<section class="wrap tools" id="tools" aria-labelledby="tools-heading">
+  <h2 id="tools-heading">Works with the tools you already use</h2>
+  <div class="logos">
+    <button class="gmail" data-app="0" aria-label="Gmail integration"><svg aria-hidden="true" fill="currentColor"  viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Gmail</button>
+    <button class="slack" data-app="1" aria-label="Slack integration"><svg aria-hidden="true"  viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>slack</button>
+    <button class="quickbooks" data-app="2" aria-label="QuickBooks integration"><svg aria-hidden="true" fill="currentColor"  viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z"/></svg><span>quickbooks</span></button>
+    <button class="calendar" data-app="3" aria-label="Google Calendar integration"><svg aria-hidden="true" fill="currentColor"  viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></svg><span>Google Calendar</span></button>
+    <button class="stripe" data-app="4" aria-label="Stripe integration"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" viewBox="54 36 360.02 149.84"> <g> 	<path class="st0" d="M414,113.4c0-25.6-12.4-45.8-36.1-45.8c-23.8,0-38.2,20.2-38.2,45.6c0,30.1,17,45.3,41.4,45.3 		c11.9,0,20.9-2.7,27.7-6.5v-20c-6.8,3.4-14.6,5.5-24.5,5.5c-9.7,0-18.3-3.4-19.4-15.2h48.9C413.8,121,414,115.8,414,113.4z 		 M364.6,103.9c0-11.3,6.9-16,13.2-16c6.1,0,12.6,4.7,12.6,16H364.6z"></path> 	<path class="st0" d="M301.1,67.6c-9.8,0-16.1,4.6-19.6,7.8l-1.3-6.2h-22v116.6l25-5.3l0.1-28.3c3.6,2.6,8.9,6.3,17.7,6.3 		c17.9,0,34.2-14.4,34.2-46.1C335.1,83.4,318.6,67.6,301.1,67.6z M295.1,136.5c-5.9,0-9.4-2.1-11.8-4.7l-0.1-37.1 		c2.6-2.9,6.2-4.9,11.9-4.9c9.1,0,15.4,10.2,15.4,23.3C310.5,126.5,304.3,136.5,295.1,136.5z"></path> 	<polygon class="st0" points="223.8,61.7 248.9,56.3 248.9,36 223.8,41.3 	"></polygon> 	<rect x="223.8" y="69.3" class="st0" width="25.1" height="87.5"></rect> 	<path class="st0" d="M196.9,76.7l-1.6-7.4h-21.6v87.5h25V97.5c5.9-7.7,15.9-6.3,19-5.2v-23C214.5,68.1,202.8,65.9,196.9,76.7z"></path> 	<path class="st0" d="M146.9,47.6l-24.4,5.2l-0.1,80.1c0,14.8,11.1,25.7,25.9,25.7c8.2,0,14.2-1.5,17.5-3.3V135 		c-3.2,1.3-19,5.9-19-8.9V90.6h19V69.3h-19L146.9,47.6z"></path> 	<path class="st0" d="M79.3,94.7c0-3.9,3.2-5.4,8.5-5.4c7.6,0,17.2,2.3,24.8,6.4V72.2c-8.3-3.3-16.5-4.6-24.8-4.6 		C67.5,67.6,54,78.2,54,95.9c0,27.6,38,23.2,38,35.1c0,4.6-4,6.1-9.6,6.1c-8.3,0-18.9-3.4-27.3-8v23.8c9.3,4,18.7,5.7,27.3,5.7 		c20.8,0,35.1-10.3,35.1-28.2C117.4,100.6,79.3,105.9,79.3,94.7z"></path> </g> </svg></button>
+    <button class="jobber" data-app="5" aria-label="Jobber integration"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367.3 65.7" aria-label="Jobber" class="Header_logoImage__1C_tL"><path fill="currentColor" d="M93.7 55.7c-2.9-1.4-5.1-3.4-6.6-5.9s-2.3-5.3-2.3-8.3L99.5 40c.3 1.3.7 2.4 1.4 3.1.6.7 1.6 1.1 2.9 1.1s2.1-.3 2.8-1 1-1.6 1-2.9V8.8h15.2V40c0 3.5-.8 6.6-2.3 9.3q-2.25 4.05-6.6 6.3c-2.9 1.5-6.2 2.2-10.1 2.2s-7.2-.7-10.1-2.2Zm47.3-1.2a25.6 25.6 0 0 1-9.1-9.1c-2.2-3.8-3.3-8-3.3-12.5s1.1-8.7 3.3-12.5 5.2-6.9 9.1-9.1c3.8-2.2 8.1-3.4 12.8-3.4s8.9 1.1 12.8 3.4A24.82 24.82 0 0 1 179 32.9c0 4.5-1.1 8.7-3.3 12.5s-5.2 6.9-9.1 9.1-8.1 3.4-12.8 3.4-8.9-1.1-12.8-3.4m17.7-11.8c1.5-.9 2.7-2.3 3.6-4s1.3-3.7 1.3-5.9-.4-4.2-1.3-5.9-2.1-3-3.6-4a9.66 9.66 0 0 0-10 0c-1.5.9-2.7 2.3-3.6 4s-1.3 3.7-1.3 5.9.4 4.2 1.3 5.9 2.1 3 3.6 4a9.66 9.66 0 0 0 10 0m66.3-7.2c1.6 1.9 2.4 4.4 2.4 7.3a13.18 13.18 0 0 1-7.7 12.2q-3.75 1.8-8.7 1.8h-26.1v-48h24.5c3.3 0 6.1.6 8.6 1.7 2.4 1.1 4.3 2.6 5.5 4.5 1.3 1.9 1.9 4 1.9 6.2s-.6 4.6-1.7 6.3-2.5 3-4.1 3.9c1.9.8 3.6 2.1 5.2 4.1Zm-24.8-15.7v7.5h5.6c1.2 0 2.2-.4 3-1.1s1.1-1.6 1.1-2.7-.4-2-1.1-2.7c-.8-.7-1.7-1.1-3-1.1h-5.6Zm7.1 26.1q2.1 0 3.3-1.2c.8-.8 1.3-1.8 1.3-3.1s-.4-2.3-1.3-3.1c-.8-.8-2-1.2-3.3-1.2h-7.1v8.6zm65.6-10.4c1.6 1.9 2.4 4.4 2.4 7.3a13.18 13.18 0 0 1-7.7 12.2q-3.75 1.8-8.7 1.8h-26.1v-48h24.5c3.3 0 6.1.6 8.6 1.7 2.4 1.1 4.3 2.6 5.5 4.5 1.3 1.9 1.9 4 1.9 6.2s-.6 4.6-1.7 6.3-2.5 3-4.1 3.9c1.9.8 3.6 2.1 5.2 4.1Zm-24.8-15.7v7.5h5.6c1.2 0 2.2-.4 3-1.1s1.1-1.6 1.1-2.7-.4-2-1.1-2.7c-.8-.7-1.7-1.1-3-1.1h-5.6Zm7.1 26.1q2.1 0 3.3-1.2c.8-.8 1.3-1.8 1.3-3.1s-.4-2.3-1.3-3.1c-.8-.8-2-1.2-3.3-1.2h-7.1v8.6zm40.8-7.6v5.8h21.7v12.7h-36.9v-48H317v12.7h-21v5.1h18.4v11.7zm54.6 18.5-8.3-14.4h-3.1v14.4H324v-48h23c3.6 0 6.8.7 9.6 2.2s4.9 3.5 6.4 6 2.3 5.4 2.3 8.6-.7 5.5-2.2 7.8a16.8 16.8 0 0 1-6.1 5.7l10.4 17.7h-16.7Zm-12.1-36v9.9h6c1.6 0 2.8-.5 3.8-1.4s1.4-2.1 1.4-3.6-.5-2.7-1.4-3.6c-1-.9-2.2-1.4-3.8-1.4h-6ZM56.1.6c-.4-.4-.8-.6-1.3-.6H24.1C10.8 0 0 10.8 0 24.1v30.7c0 .5.2 1 .6 1.3l9 9c.4.4.8.6 1.3.6h30.7c13.3 0 24.1-10.8 24.1-24.1V11c0-.5-.2-1-.6-1.3zM8.9 24.1v32.1c0 .6-.7.8-1.1.4l-2.9-2.9s-.2-.3-.2-.4V24.1c0-10.7 8.7-19.4 19.4-19.4h27.5c.3 0 .6.3.6.6v36.3c0 5.9-4.8 10.6-10.6 10.6H23.2c-.4 0-.7-.4-.6-.9l1.1-2.9c0-.2.3-.4.6-.4h16.5c4.1 0 7.4-3.3 7.4-7.4V9.5c0-.3-.3-.6-.6-.6H24.1c-8.4-.1-15.2 6.8-15.2 15.2m13.4 18.8V25c0-1.5 1.2-2.8 2.8-2.8H43c.3 0 .6.3.6.6v17.9c0 1.5-1.2 2.8-2.8 2.8H22.9c-.3 0-.6-.3-.6-.6m38.8-1.3c0 10.7-8.7 19.4-19.4 19.4H14.1c-.3 0-.6-.3-.6-.6V24.1c0-5.9 4.8-10.6 10.6-10.6h18.5c.4 0 .7.4.6.9l-1.1 2.9c0 .2-.3.4-.6.4H25c-4.1 0-7.4 3.3-7.4 7.4v31.3c0 .3.3.6.6.6h23.4c8.4 0 15.3-6.8 15.3-15.3V9.5c0-.6.7-.8 1.1-.4l2.9 2.9s.2.3.2.4z"></path></svg></button>
+  </div>
+</section>
+<section id="jobs" class="wrap pad split" aria-labelledby="roles-label">
+  <div>
+    <div class="kicker">What Jarvis does</div>
+    <h2 id="roles-label">From your calendar<br><em>to your cash flow.</em></h2>
+    <div class="roles" aria-label="Explore a role" role="group">
+      <button id="assistant" data-role="0" aria-pressed="true" aria-controls="example">
+        <svg class="icon"><use href="#date"/></svg><span>Personal assistant<small>Jarvis checks your work and personal calendars together, catches conflicts, and suggests a better time.</small></span><svg class="icon"><use href="#right"/></svg>
+      </button>
+      <button id="chief" data-role="1" aria-pressed="false" aria-controls="example">
+        <svg class="icon"><use href="#target"/></svg><span>Chief of staff<small>Start with a short list of the decisions that need you. Jarvis puts the most time-sensitive ones first.</small></span><svg class="icon"><use href="#right"/></svg>
+      </button>
+      <button id="team" data-role="2" aria-pressed="false" aria-controls="example">
+        <svg class="icon"><use href="#layers"/></svg><span>Management team<small>From the first quote to the final invoice, Jarvis tracks the job and prepares your customer updates.</small></span><svg class="icon"><use href="#right"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="example-stage">
+    <div id="example" aria-live="polite">
+      <div class="example-head"><span class="tinybrand"><svg viewBox="34 32 532 532" aria-hidden="true"><g transform="translate(35 35) scale(1.0)"><path fill="#fffafa" fill-rule="evenodd" d="M256.000,522.335 C223.408,517.936 198.337,505.823 177.412,484.365 C152.918,459.247 137.983,427.067 132.928,388.513 C131.394,376.814 132.273,345.463 134.467,333.624 C137.084,319.500 146.028,291.776 148.966,288.677 C149.396,288.224 151.530,291.160 153.710,295.201 C170.586,326.487 189.917,348.226 216.000,365.249 C242.301,382.415 272.047,393.410 304.518,397.969 C324.724,400.806 342.745,401.485 360.000,400.061 C418.722,395.214 466.985,376.019 512.176,339.538 L517.852,334.956 L515.314,343.228 C504.289,379.160 482.422,414.579 453.035,444.103 C411.853,485.477 366.016,509.925 309.500,520.660 C301.605,522.160 263.534,523.351 256.000,522.335 Z M175.000,511.070 C94.326,487.128 20.612,408.684 3.907,329.000 C0.637,313.402 0.856,294.086 4.457,280.500 C16.125,236.485 63.205,193.386 123.516,171.511 C154.066,160.430 182.709,155.117 216.436,154.278 L238.371,153.731 L223.043,168.616 C165.203,224.779 132.158,280.067 122.403,337.000 C118.186,361.609 119.215,391.864 125.060,415.116 C134.838,454.017 154.201,485.317 183.930,510.280 C189.375,514.852 188.118,514.963 175.000,511.070 Z M324.677,388.167 L319.854,387.500 L327.003,381.556 C338.324,372.145 354.429,354.707 361.050,344.693 C373.416,325.988 383.460,301.250 388.534,277.000 C392.172,259.611 393.106,225.921 390.538,204.770 C383.417,146.138 361.345,88.035 331.916,50.453 C316.903,31.281 295.879,12.895 279.645,4.742 L272.791,1.300 L278.287,0.654 C285.228,-0.162 310.526,1.503 323.000,3.596 C366.676,10.925 405.803,29.224 439.131,57.906 C477.311,90.765 506.723,137.179 520.378,186.118 C526.370,207.597 528.783,222.750 529.674,244.500 C531.138,280.252 522.251,304.340 498.557,328.846 C470.232,358.141 425.200,379.092 374.692,386.474 C362.893,388.198 332.372,389.232 324.677,388.167 Z" /><path fill="#ff956f" fill-rule="evenodd" d="M0.468,238.000 C4.876,187.446 30.128,132.068 67.727,90.500 C104.460,49.888 152.977,22.006 202.467,13.066 C250.113,4.458 287.408,17.639 318.284,53.996 C347.755,88.700 371.262,145.544 378.455,199.500 C379.189,205.000 379.601,209.698 379.371,209.940 C379.142,210.181 378.219,209.331 377.322,208.049 C372.958,201.819 359.174,187.665 351.302,181.332 C319.043,155.378 284.947,143.902 235.500,142.355 C171.575,140.357 103.345,159.257 55.184,192.303 C35.948,205.502 15.212,225.090 2.158,242.394 L-0.186,245.500 L0.468,238.000 Z" /></g></svg> Jarvis</span><span>Summit Lighting</span></div>
+      <div class="example-page">
+        <h3>Your Thursday</h3>
+        <div class="entry"><time>7:30 am</time><div>School drop-off<small>Personal calendar</small></div></div>
+        <div class="entry focus"><time>9:00 am</time><div>Walkthrough with Alex<small>Moved from 7:45 with your approval</small></div></div>
+        <div class="entry"><time>4:30 pm</time><div>Soccer pickup<small>Leave the job site by 4:05</small></div></div>
+      </div>
+      <div class="example-page" hidden>
+        <h3>Your morning brief</h3>
+        <div class="entry focus"><time>First</time><div>Confirm tomorrow’s crew<small>Rain starts at noon. Move the job to 8?</small></div></div>
+        <div class="entry"><time>Next</time><div>Review the patio estimate<small>Jordan wants two more path lights.</small></div></div>
+        <div class="entry"><time>Later</time><div>Check invoice 2041<small>The payment reminder is ready.</small></div></div>
+      </div>
+      <div class="example-page" hidden>
+        <h3>The patio project</h3>
+        <div class="jobtabs" role="group" aria-label="Job details">
+          <button aria-pressed="true" id="sales">Quote</button>
+          <button aria-pressed="false" id="customers">Customer</button>
+          <button aria-pressed="false" id="money">Invoice</button>
+          <button aria-pressed="false" id="paperwork">Files</button>
+        </div>
+        <div class="jobpanel"><b>Estimate · $2,480 installed</b><p>Using your price list, Jarvis quotes six uplights at $320 each and two path lights at $280 each.</p></div>
+        <div class="jobpanel" hidden><b>Draft for Jordan</b><p>Hi Jordan, I’ve added both path lights to the estimate. Would Tuesday work for the installation?</p></div>
+        <div class="jobpanel" hidden><b>Invoice 2041 · $640 due</b><p>Jarvis checks for a recent payment before drafting a reminder for your review.</p></div>
+        <div class="jobpanel" hidden><b>Project folder</b><p>Jarvis files the signed estimate, fixture receipts, and installation photos together under Jordan’s job.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="today" class="demo pad" aria-labelledby="demo-label">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">Interactive demo</div>
+      <h2 id="demo-label">A morning <em>with Jarvis.</em></h2>
+      <p class="lede">Pick a business, then edit, approve, or save a draft.</p>
+    </div>
+    <div id="industries" role="group" aria-label="Sample businesses"></div>
+    <div class="desk">
+      <div class="desk-head">
+        <h3 id="business"></h3>
+        <span id="pending" aria-live="polite"></span>
+        <button id="reset"><svg class="icon"><use href="#redo"/></svg> Reset demo</button>
+      </div>
+      <div class="workspace">
+        <div id="queue" role="group" aria-label="Choose a draft"></div>
+        <div id="draft">
+          <div class="draft-meta"><span class="tinybrand"><svg viewBox="34 32 532 532" aria-hidden="true"><g transform="translate(35 35) scale(1.0)"><path fill="#fffafa" fill-rule="evenodd" d="M256.000,522.335 C223.408,517.936 198.337,505.823 177.412,484.365 C152.918,459.247 137.983,427.067 132.928,388.513 C131.394,376.814 132.273,345.463 134.467,333.624 C137.084,319.500 146.028,291.776 148.966,288.677 C149.396,288.224 151.530,291.160 153.710,295.201 C170.586,326.487 189.917,348.226 216.000,365.249 C242.301,382.415 272.047,393.410 304.518,397.969 C324.724,400.806 342.745,401.485 360.000,400.061 C418.722,395.214 466.985,376.019 512.176,339.538 L517.852,334.956 L515.314,343.228 C504.289,379.160 482.422,414.579 453.035,444.103 C411.853,485.477 366.016,509.925 309.500,520.660 C301.605,522.160 263.534,523.351 256.000,522.335 Z M175.000,511.070 C94.326,487.128 20.612,408.684 3.907,329.000 C0.637,313.402 0.856,294.086 4.457,280.500 C16.125,236.485 63.205,193.386 123.516,171.511 C154.066,160.430 182.709,155.117 216.436,154.278 L238.371,153.731 L223.043,168.616 C165.203,224.779 132.158,280.067 122.403,337.000 C118.186,361.609 119.215,391.864 125.060,415.116 C134.838,454.017 154.201,485.317 183.930,510.280 C189.375,514.852 188.118,514.963 175.000,511.070 Z M324.677,388.167 L319.854,387.500 L327.003,381.556 C338.324,372.145 354.429,354.707 361.050,344.693 C373.416,325.988 383.460,301.250 388.534,277.000 C392.172,259.611 393.106,225.921 390.538,204.770 C383.417,146.138 361.345,88.035 331.916,50.453 C316.903,31.281 295.879,12.895 279.645,4.742 L272.791,1.300 L278.287,0.654 C285.228,-0.162 310.526,1.503 323.000,3.596 C366.676,10.925 405.803,29.224 439.131,57.906 C477.311,90.765 506.723,137.179 520.378,186.118 C526.370,207.597 528.783,222.750 529.674,244.500 C531.138,280.252 522.251,304.340 498.557,328.846 C470.232,358.141 425.200,379.092 374.692,386.474 C362.893,388.198 332.372,389.232 324.677,388.167 Z" /><path fill="#ff956f" fill-rule="evenodd" d="M0.468,238.000 C4.876,187.446 30.128,132.068 67.727,90.500 C104.460,49.888 152.977,22.006 202.467,13.066 C250.113,4.458 287.408,17.639 318.284,53.996 C347.755,88.700 371.262,145.544 378.455,199.500 C379.189,205.000 379.601,209.698 379.371,209.940 C379.142,210.181 378.219,209.331 377.322,208.049 C372.958,201.819 359.174,187.665 351.302,181.332 C319.043,155.378 284.947,143.902 235.500,142.355 C171.575,140.357 103.345,159.257 55.184,192.303 C35.948,205.502 15.212,225.090 2.158,242.394 L-0.186,245.500 L0.468,238.000 Z" /></g></svg> Draft by Jarvis</span><span id="status" role="status"></span></div>
+          <label for="message" id="recipient"></label>
+          <textarea id="message" rows="4" maxlength="1200" aria-describedby="demo-note"></textarea>
+          <div class="decide">
+            <button class="btn small primary" id="approve"><svg class="icon"><use href="#tick"/></svg>Approve draft</button>
+            <button class="btn small light" id="save">Save for later</button>
+            <button class="btn small primary" id="next">Next draft <svg class="icon"><use href="#right"/></svg></button>
+            <button class="btn small light" id="reopen">Reopen draft</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="demo-note" class="center note"><svg class="icon"><use href="#secure"/></svg> Sample data only. Nothing you approve here gets sent.</p>
+  </div>
+</section>
+<section id="voice" class="wrap pad split" aria-labelledby="voice-label">
+  <div>
+    <div class="kicker">Voice briefings</div>
+    <h2 id="voice-label">Your day,<br><em>out loud.</em></h2>
+    <p class="lede">Hear what needs your attention on the way to your first job. Try the same morning briefing in two voices.</p>
+  </div>
+  <div class="audio-samples">
+    <button class="listen player" data-track="0" aria-label="Play Jarvis voice sample">
+      <span class="play"><svg class="icon"><use href="#play"/></svg></span>
+      <span class="trackname">Jarvis</span><span class="waveform" aria-hidden="true"><i style="--h:0.875"></i><i style="--h:0.917"></i><i style="--h:0.833"></i><i style="--h:0.333"></i><i style="--h:0.833"></i><i style="--h:0.750"></i><i style="--h:0.667"></i><i style="--h:0.792"></i><i style="--h:0.708"></i><i style="--h:0.625"></i><i style="--h:0.208"></i><i style="--h:0.083"></i><i style="--h:0.792"></i><i style="--h:0.750"></i><i style="--h:0.542"></i><i style="--h:0.958"></i><i style="--h:0.833"></i><i style="--h:0.833"></i><i style="--h:0.667"></i><i style="--h:0.708"></i><i style="--h:0.833"></i><i style="--h:0.792"></i><i style="--h:0.708"></i><i style="--h:0.750"></i><i style="--h:0.583"></i><i style="--h:0.750"></i><i style="--h:0.458"></i><i style="--h:0.750"></i><i style="--h:0.792"></i><i style="--h:0.417"></i><i style="--h:0.792"></i><i style="--h:0.625"></i><i style="--h:0.125"></i><i style="--h:0.083"></i><i style="--h:0.375"></i><i style="--h:0.917"></i><i style="--h:0.375"></i><i style="--h:0.833"></i><i style="--h:0.792"></i><i style="--h:0.708"></i><i style="--h:0.833"></i><i style="--h:0.667"></i><i style="--h:0.667"></i><i style="--h:0.625"></i><i style="--h:0.750"></i><i style="--h:0.750"></i><i style="--h:0.667"></i><i style="--h:0.792"></i><i style="--h:0.667"></i><i style="--h:0.792"></i><i style="--h:0.708"></i><i style="--h:0.792"></i><i style="--h:0.667"></i><i style="--h:0.500"></i><i style="--h:0.792"></i><i style="--h:0.208"></i><i style="--h:0.083"></i><i style="--h:0.667"></i><i style="--h:1.000"></i><i style="--h:0.750"></i><i style="--h:0.792"></i><i style="--h:0.792"></i><i style="--h:0.542"></i><i style="--h:0.875"></i><i style="--h:0.750"></i><i style="--h:0.792"></i><i style="--h:0.583"></i><i style="--h:0.583"></i><i style="--h:0.750"></i><i style="--h:0.875"></i><i style="--h:0.792"></i><i style="--h:0.750"></i><i style="--h:0.458"></i><i style="--h:0.792"></i><i style="--h:0.375"></i><i style="--h:0.500"></i><i style="--h:0.958"></i><i style="--h:0.750"></i><i style="--h:0.708"></i><i style="--h:0.458"></i><i style="--h:0.792"></i><i style="--h:0.375"></i><i style="--h:0.083"></i><i style="--h:0.083"></i><i style="--h:0.875"></i><i style="--h:0.875"></i><i style="--h:0.667"></i><i style="--h:0.542"></i><i style="--h:0.500"></i><i style="--h:0.125"></i></span><span class="clock">0:16</span>
+    </button>
+    <button class="listen player" data-track="1" aria-label="Play Ava voice sample">
+      <span class="play"><svg class="icon"><use href="#play"/></svg></span>
+      <span class="trackname">Ava</span><span class="waveform" aria-hidden="true"><i style="--h:0.875"></i><i style="--h:1.000"></i><i style="--h:0.500"></i><i style="--h:0.083"></i><i style="--h:0.375"></i><i style="--h:0.750"></i><i style="--h:0.917"></i><i style="--h:0.875"></i><i style="--h:0.500"></i><i style="--h:0.500"></i><i style="--h:0.292"></i><i style="--h:0.083"></i><i style="--h:0.083"></i><i style="--h:0.875"></i><i style="--h:0.125"></i><i style="--h:0.542"></i><i style="--h:0.917"></i><i style="--h:0.875"></i><i style="--h:0.625"></i><i style="--h:0.583"></i><i style="--h:0.750"></i><i style="--h:0.750"></i><i style="--h:0.583"></i><i style="--h:0.833"></i><i style="--h:0.667"></i><i style="--h:0.417"></i><i style="--h:0.542"></i><i style="--h:0.458"></i><i style="--h:0.708"></i><i style="--h:0.458"></i><i style="--h:0.458"></i><i style="--h:0.208"></i><i style="--h:0.083"></i><i style="--h:0.083"></i><i style="--h:0.792"></i><i style="--h:0.583"></i><i style="--h:0.083"></i><i style="--h:0.917"></i><i style="--h:0.833"></i><i style="--h:0.583"></i><i style="--h:0.875"></i><i style="--h:0.458"></i><i style="--h:0.500"></i><i style="--h:0.500"></i><i style="--h:0.625"></i><i style="--h:0.292"></i><i style="--h:0.917"></i><i style="--h:0.500"></i><i style="--h:0.875"></i><i style="--h:0.542"></i><i style="--h:0.750"></i><i style="--h:0.458"></i><i style="--h:0.542"></i><i style="--h:0.500"></i><i style="--h:0.583"></i><i style="--h:0.208"></i><i style="--h:0.083"></i><i style="--h:0.083"></i><i style="--h:0.875"></i><i style="--h:0.750"></i><i style="--h:0.333"></i><i style="--h:0.958"></i><i style="--h:0.958"></i><i style="--h:0.833"></i><i style="--h:0.667"></i><i style="--h:0.833"></i><i style="--h:0.792"></i><i style="--h:0.458"></i><i style="--h:0.375"></i><i style="--h:0.667"></i><i style="--h:0.792"></i><i style="--h:0.875"></i><i style="--h:0.625"></i><i style="--h:0.542"></i><i style="--h:0.458"></i><i style="--h:0.292"></i><i style="--h:0.083"></i><i style="--h:0.750"></i><i style="--h:0.625"></i><i style="--h:0.875"></i><i style="--h:0.417"></i><i style="--h:0.458"></i><i style="--h:0.375"></i><i style="--h:0.125"></i><i style="--h:0.083"></i><i style="--h:0.667"></i><i style="--h:0.792"></i><i style="--h:0.542"></i><i style="--h:0.500"></i><i style="--h:0.167"></i></span><span class="clock">0:20</span>
+    </button>
+    <p class="note">Both samples use synthetic voices.</p>
+  </div>
+</section>
+<section id="setup" class="wrap pad" aria-labelledby="setup-label">
+  <div class="kicker">How it works</div>
+  <h2 id="setup-label">Built around <em>your business.</em></h2>
+  <p class="lede">An Omnia partner works with you through the first month and meets with you every month after that.</p>
+  <ol class="steps">
+    <li><h3>Pick one task</h3><p>Start with a job you repeat every week, like following up on open estimates.</p></li>
+    <li><h3>Connect your tools</h3><p>You choose the accounts. Omnia sets up Jarvis with your prices, policies, and writing style.</p></li>
+    <li><h3>Review real work</h3><p>Check the first draft together. Your partner fine-tunes the details before Jarvis starts.</p></li>
+    <li><h3>Hand off more</h3><p>Each month, choose one larger addition or two smaller ones for Omnia to build.</p></li>
+  </ol>
+</section>
+<section id="questions" class="wrap split pad" aria-labelledby="questions-label">
+  <div>
+    <div class="kicker">FAQ</div>
+    <h2 id="questions-label">Questions<br><em>owners ask.</em></h2>
+    <a class="link" href="mailto:team@getoios.com">Email the team <svg class="icon"><use href="#up"/></svg></a>
+  </div>
+  <div class="faqs">
+    <details open><summary>What can Jarvis do on his own?</summary><p>Jarvis can read the accounts you connect, organize files, flag reminders, and prepare drafts. He waits for your approval before sending a message, spending money, or deleting anything.</p></details>
+    <details><summary>Will Jarvis work for my business?</summary><p>Jarvis is built for small-business owners. A contractor might start with estimates, a café with catering requests, and a dental office with scheduling. Your Omnia partner helps you choose a first task.</p></details>
+    <details><summary>What if I decline a draft?</summary><p>Jarvis saves the draft for later. You can come back to edit it, and nothing goes out until you approve it.</p></details>
+    <details><summary>How long does setup take?</summary><p>Your partner works with you during the first month to connect your accounts, test the first task, and put it into use.</p></details>
+    <details><summary>Who owns the work and data?</summary><p>You own the tools, connections, and data that Omnia builds or organizes for your business. You can take them with you if you leave.</p></details>
+  </div>
+</section>
+<section class="closing center" id="start" aria-labelledby="closing-label">
+  <h2 id="closing-label">What would you<br><em>hand off first?</em></h2>
+  <a class="btn light contact-link" href="#start">Talk to Omnia <svg class="icon"><use href="#up"/></svg></a>
+</section>
+
+</main>
+<dialog id="contact" aria-labelledby="contact-heading">
+  <button type="button" class="close" aria-label="Close"><svg class="icon"><use href="#x"/></svg></button>
+  <div class="kicker">Hire Jarvis</div>
+  <h2 id="contact-heading">Talk to <em>Omnia.</em></h2>
+  <p>An Omnia partner will help you choose the first task for Jarvis. No account or credit card required.</p>
+  <form id="handoff" action="/api/handoff" method="post">
+    <input name="interest" type="hidden">
+    <label hidden>Company<input name="company" autocomplete="off" tabindex="-1"></label>
+    <fieldset><legend>How should we reach you?</legend>
+      <label><input type="radio" name="reply" value="call" checked>Call me</label>
+      <label><input type="radio" name="reply" value="email">Email me</label>
+    </fieldset>
+    <div class="fields">
+      <label>Your name<input type="text" name="fullName" required autocomplete="name" maxlength="120" pattern=".*\S.*"></label>
+      <label>Industry<input type="text" name="industry" required maxlength="120" pattern=".*\S.*"></label>
+      <label class="full">Email<input type="email" name="email" required autocomplete="email" maxlength="200"></label>
+      <label class="full" id="phone">Phone number<input type="tel" name="phoneNumber" maxlength="40" pattern="(?:[^0-9]*[0-9]){7,15}[^0-9]*" title="Enter a phone number with 7 to 15 digits" autocomplete="tel"></label>
+    </div>
+    <button class="btn primary small"><span>Send request</span> <svg class="icon"><use href="#right"/></svg></button>
+  </form>
+  <div id="review" hidden>
+    <div id="summary"></div>
+    <div class="actions">
+      <button class="btn primary small" type="button" id="send">Send request <svg class="icon"><use href="#up"/></svg></button>
+      <button class="btn light small" type="button" id="edit">Edit details</button>
+    </div>
+  </div>
+  <p id="sent" tabindex="-1" role="status"></p>
+</dialog>
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="brand" href="#top"><svg viewBox="34 32 532 532" aria-hidden="true"><g transform="translate(35 35) scale(1.0)"><path fill="#fffafa" fill-rule="evenodd" d="M256.000,522.335 C223.408,517.936 198.337,505.823 177.412,484.365 C152.918,459.247 137.983,427.067 132.928,388.513 C131.394,376.814 132.273,345.463 134.467,333.624 C137.084,319.500 146.028,291.776 148.966,288.677 C149.396,288.224 151.530,291.160 153.710,295.201 C170.586,326.487 189.917,348.226 216.000,365.249 C242.301,382.415 272.047,393.410 304.518,397.969 C324.724,400.806 342.745,401.485 360.000,400.061 C418.722,395.214 466.985,376.019 512.176,339.538 L517.852,334.956 L515.314,343.228 C504.289,379.160 482.422,414.579 453.035,444.103 C411.853,485.477 366.016,509.925 309.500,520.660 C301.605,522.160 263.534,523.351 256.000,522.335 Z M175.000,511.070 C94.326,487.128 20.612,408.684 3.907,329.000 C0.637,313.402 0.856,294.086 4.457,280.500 C16.125,236.485 63.205,193.386 123.516,171.511 C154.066,160.430 182.709,155.117 216.436,154.278 L238.371,153.731 L223.043,168.616 C165.203,224.779 132.158,280.067 122.403,337.000 C118.186,361.609 119.215,391.864 125.060,415.116 C134.838,454.017 154.201,485.317 183.930,510.280 C189.375,514.852 188.118,514.963 175.000,511.070 Z M324.677,388.167 L319.854,387.500 L327.003,381.556 C338.324,372.145 354.429,354.707 361.050,344.693 C373.416,325.988 383.460,301.250 388.534,277.000 C392.172,259.611 393.106,225.921 390.538,204.770 C383.417,146.138 361.345,88.035 331.916,50.453 C316.903,31.281 295.879,12.895 279.645,4.742 L272.791,1.300 L278.287,0.654 C285.228,-0.162 310.526,1.503 323.000,3.596 C366.676,10.925 405.803,29.224 439.131,57.906 C477.311,90.765 506.723,137.179 520.378,186.118 C526.370,207.597 528.783,222.750 529.674,244.500 C531.138,280.252 522.251,304.340 498.557,328.846 C470.232,358.141 425.200,379.092 374.692,386.474 C362.893,388.198 332.372,389.232 324.677,388.167 Z" /><path fill="#ff956f" fill-rule="evenodd" d="M0.468,238.000 C4.876,187.446 30.128,132.068 67.727,90.500 C104.460,49.888 152.977,22.006 202.467,13.066 C250.113,4.458 287.408,17.639 318.284,53.996 C347.755,88.700 371.262,145.544 378.455,199.500 C379.189,205.000 379.601,209.698 379.371,209.940 C379.142,210.181 378.219,209.331 377.322,208.049 C372.958,201.819 359.174,187.665 351.302,181.332 C319.043,155.378 284.947,143.902 235.500,142.355 C171.575,140.357 103.345,159.257 55.184,192.303 C35.948,205.502 15.212,225.090 2.158,242.394 L-0.186,245.500 L0.468,238.000 Z" /></g></svg>Jarvis</a>
+      <nav aria-label="Footer">
+        <a href="#jobs">Product</a><a href="#today">Demo</a><a href="#voice">Voices</a><a href="#tools">Integrations</a><a href="#setup">How it works</a><a href="#questions">FAQ</a>
+      </nav>
+      <a href="#top" aria-label="Back to top" class="back"><svg class="icon"><use href="#back"/></svg></a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Omnia AI Intelligence</span>
+      <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/sms">Texting</a></nav>
+    </div>
+  </div>
+</footer>
+<dialog id="integration" aria-labelledby="app-name">
+  <button type="button" class="close" aria-label="Close"><svg class="icon"><use href="#x"/></svg></button>
+  <div class="kicker">Integration</div>
+  <h2 id="app-name"></h2>
+  <p id="app-desc"></p>
+  <p class="note">You choose which accounts Jarvis can access.</p>
+  <a class="btn primary small" href="#today" id="demo-jump">Try a sample task <svg class="icon"><use href="#right"/></svg></a>
+</dialog>
+
+<div id="error" role="alert" hidden></div>
+
+<audio id="jarvis" preload="metadata" src="/jarvis/assets/voice/jarvis-liam.mp3"></audio>
+<audio id="ava" preload="metadata" src="/jarvis/assets/voice/ava-heart.mp3"></audio>
+</body>
+</html>

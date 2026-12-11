@@ -17,17 +17,17 @@ test('approved hero, metadata, navigation and legal links', async ({
   expect((await p.goto('/'))?.status()).toBe(200)
   await expect(p.locator('html[data-ready]')).toHaveCount(1)
   await expect(p.locator('h1')).toHaveText(
-    'You run the work. Jarvis runs the rest.',
+    'Three hires. One Jarvis.',
   )
   await expect(p.locator('link[rel=canonical]')).toHaveAttribute(
     'href',
     'https://getoios.com/',
   )
   await expect(p.locator('meta[name=robots]')).toHaveCount(0)
-  await expect(p.locator('.role')).toHaveCount(3)
+  await expect(p.locator('.roles button')).toHaveCount(3)
   expect(
     await p
-      .locator('img.core')
+      .locator('#landscape')
       .evaluate((e: HTMLImageElement) => e.naturalWidth),
   ).toBeGreaterThan(0)
   for (const url of ['/privacy', '/terms', '/sms'])
@@ -40,14 +40,15 @@ test('approved hero, metadata, navigation and legal links', async ({
         ).length,
     ),
   ).toBe(0)
-  await p.locator('.role').last().click()
-  await p.click('dialog a')
+  await p.locator('.roles button').last().click()
+  await expect(p.locator('.jobtabs')).toBeVisible()
   await p.click('#money')
-  await expect(p.locator('.example')).toContainText('Payment follow-up')
-  await p.locator('#network button').last().click()
-  await expect(p.locator('#integration')).toContainText('job details')
-  await expect(p.locator('#rule')).toContainText('approval')
-  await expect(p.locator('#steps li')).toHaveCount(4)
+  await expect(p.locator('.jobpanel:visible')).toContainText('Invoice 2041')
+  await p.locator('.logos button').last().click()
+  await expect(p.locator('#integration')).toContainText('details of a job')
+  await p.keyboard.press('Escape')
+  await expect(p.locator('#questions')).toContainText('approval')
+  await expect(p.locator('.steps li')).toHaveCount(4)
   expect(errors).toEqual([])
 })
 for (const [old, id] of Object.entries({
@@ -71,17 +72,17 @@ test('sample drafts stay local, editable, reversible and separate by business', 
     if (r.method() === 'POST') posts++
   })
   await p.goto('/#today')
-  await expect(p.locator('#demoNote')).toContainText('Nothing')
+  await expect(p.locator('#demo-note')).toContainText('Nothing')
   await expect(p.locator('#industries button')).toHaveCount(5)
   await p.fill('#draft textarea', 'Edited')
-  await p.click('#decide button:first-child')
+  await p.click('#approve')
   await expect(p.locator('#pending')).toHaveText('2 to review')
   await p.click('#industries button:last-child')
   await expect(p.locator('#draft textarea')).not.toHaveValue('Edited')
   await p.click('#industries button:first-child')
-  await p.click('#decide button:first-child')
+  await p.click('#reopen')
   await expect(p.locator('#draft textarea')).toHaveValue('Edited')
-  await p.click('#decide button:last-child')
+  await p.click('#save')
   await expect(p.locator('#queue')).toContainText('Saved for later')
   await p.click('#reset')
   await expect(p.locator('#pending')).toHaveText('3 to review')
@@ -94,7 +95,7 @@ for (const width of [320, 390, 820, 1440])
     expect(
       await p.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width)
-    if (width < 801) await p.click('.menu')
+    if (width <= 820) await p.click('.menu')
     await p.click('nav a[href="#tools"]')
     await expect(p.locator('#tools')).toBeInViewport()
   })
@@ -103,15 +104,17 @@ test('reduced motion shows completed states and can be enabled', async ({
 }) => {
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await p.goto('/')
-  await expect(p.locator('#steps .lit')).toHaveCount(4)
-  await p.click('#motion')
-  await expect(p.locator('#rule button')).toBeVisible()
+  await expect(p.locator('.steps li')).toHaveCount(4)
+  const orb = p.locator('.glass')
+  await expect(orb).toHaveAccessibleName('Play orb animation')
+  await orb.click()
+  await expect(orb).toHaveAccessibleName('Pause orb animation')
 })
 test('two selectable voices', async ({ page: p }) => {
   await p.goto('/#voice')
-  await expect(p.locator('#players button')).toHaveCount(2)
+  await expect(p.locator('#voice .player')).toHaveCount(2)
   await expect(p.locator('#ava')).toHaveAttribute('src', /ava-heart.mp3/)
-  await expect(p.locator('main audio')).toHaveAttribute(
+  await expect(p.locator('#jarvis')).toHaveAttribute(
     'src',
     /jarvis-liam.mp3/,
   )
@@ -141,6 +144,9 @@ for (const reply of ['call', 'email'])
       expect(bodies).toHaveLength(0)
       await p.fill('[name=email]', 'test@example.com')
       await p.click('#handoff button')
+      await expect(p.locator('#summary')).toContainText('test@example.com')
+      expect(bodies).toHaveLength(0)
+      await p.click('#send')
       await expect(p.locator('#sent')).toContainText('Omnia will ' + reply)
       expect(bodies).toEqual([
         {
@@ -165,7 +171,10 @@ test('failed delivery keeps the draft and permits retry', async ({
   await fill(p)
   await p.check('[value=email]')
   await p.click('#handoff button')
+  await p.click('#send')
   await expect(p.locator('#sent')).toContainText('try again')
+  await expect(p.locator('#send')).toBeEnabled()
+  await p.click('#edit')
   await expect(p.locator('[name=fullName]')).toHaveValue('Test User')
   await expect(p.locator('#handoff button')).toBeEnabled()
 })
