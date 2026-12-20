@@ -1,10 +1,57 @@
 /* Light inside the glass. The canvas only covers the sphere's interior.
    The rim, mountains and water stay in the still photograph underneath. */
 (() => {
-  const image = document.querySelector('#landscape'), button = document.querySelector('.glass');
+  const image = document.querySelector('#landscape'), glass = document.querySelector('.glass');
+  const hero = document.querySelector('#afterglow'), quiet = document.querySelector('#quiet-orb');
   let canvas = document.querySelector('#liquid'), render, frame=0, t=0, previous=0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let moving=!reduced.matches, inView=true, resize=true, power=0;
+  // Sample only the latest mouse event on the liquid's existing frame clock.
+  // The rim stays fixed; a short-lived eddy follows the pointer inside it.
+  let sample=null, targetX=0, targetY=0, cursorX=0, cursorY=0, wake=0, impulse=0;
+  function release(){
+    sample=null;
+    impulse=0;
+  }
+  function reset(){
+    release();
+    cursorX=cursorY=wake=0;
+    previous=0;
+  }
+  function stir(dt){
+    if(sample){
+      const box=glass.getBoundingClientRect();
+      const a=Number(glass.dataset.spin || 0)*Math.PI/180;
+      const c=Math.cos(a), s=Math.sin(a);
+      // Undo scroll rotation and scale; the DOM rect encloses a rotated ellipse.
+      const aspect=542/548;
+      const radius=box.width/(2*(Math.abs(c)+aspect*Math.abs(s)));
+      const x=(sample.clientX-box.left-box.width/2)/Math.max(1,radius);
+      const y=(sample.clientY-box.top-box.height/2)/Math.max(1,radius);
+      const r=Math.hypot(x,y);
+      const gain=Math.max(0,Math.min(1,(1.42-r)/.58));
+      if(gain>0){
+        targetX=(c*x+s*y)/Math.max(1,r);
+        targetY=(c*y-s*x)/(aspect*Math.max(1,r));
+        if(wake<.01){cursorX=targetX;cursorY=targetY}
+      }
+      impulse=gain;
+      sample=null;
+    }
+    const follow=1-Math.exp(-dt*13);
+    cursorX+=(targetX-cursorX)*follow;
+    cursorY+=(targetY-cursorY)*follow;
+    wake+=(impulse-wake)*(1-Math.exp(-dt*(impulse>wake?16:5)));
+    impulse*=Math.exp(-dt*2.5);
+    if(wake<.001 && impulse<.001)cursorX=cursorY=wake=impulse=0;
+  }
+  hero.addEventListener('pointermove',event=>{
+    if(event.pointerType==='mouse' && moving && inView && !document.hidden) sample=event;
+  },{passive:true});
+  hero.addEventListener('pointerleave',release);
+  hero.addEventListener('pointercancel',release);
+  window.addEventListener('blur',release);
+
   function makeGlass(){
     const gl=canvas.getContext('webgl',{alpha:true, antialias:false, premultipliedAlpha:false, depth:false, stencil:false, powerPreference:'low-power'});
     if (!gl) return null;
@@ -25,6 +72,7 @@
       varying vec2 xy;
       uniform sampler2D sky;
       uniform float time,voice;
+      uniform vec3 cursor;
       mat2 rotate(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
       vec3 lightAt(vec2 p){
         return texture2D(sky,vec2(.2477,.4564)+p*vec2(.163,.163*1681./936.*542./548.)).rgb;
@@ -75,6 +123,10 @@
         vec2 q=rotate(twist)*p+shear;
         vec2 side=vec2(-q.y,q.x);
         q+=side*(.04*sin(8.*q.x+5.*q.y-1.2*t)+.025*cos(12.*q.y-1.48*t))*strength;
+        // Displace the texture and the filament field together. Fade before the rim.
+        vec2 d=p-cursor.xy;
+        float eddy=cursor.z*strength*exp(-4.5*dot(d,d));
+        q+=eddy*(.68*vec2(-d.y,d.x)-.24*d);
         vec3 base=lightAt(q);
         // Light sweeps from the lower left to the upper right along the current.
         vec2 axis=rotate(.42)*q;
@@ -105,10 +157,12 @@
     for (const filter of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D,filter,gl.LINEAR);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
     const clock=gl.getUniformLocation(program,'time'),sound=gl.getUniformLocation(program,'voice');
+    const cursor=gl.getUniformLocation(program,'cursor');
     return (time,strength)=>{
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(clock,time);gl.uniform1f(sound,strength);
+      gl.uniform3f(cursor,cursorX,cursorY,wake);
       gl.drawArrays(gl.TRIANGLES,0,3);
     };
   }
@@ -125,6 +179,9 @@
     return (t,voice)=>{
       const a=canvas.width/2,b=canvas.height/2;
       ctx.setTransform(a,0,0,b,a,b);ctx.clearRect(-1,-1,2,2);
+      // Project the cursor into the helix's tilted axes, once per frame.
+      const c=Math.cos(.43), s=Math.sin(.43);
+      const cx=c*cursorX-s*cursorY, cy=s*cursorX+c*cursorY;
       ctx.save();ctx.rotate(-.43);
       ctx.globalCompositeOperation='lighter';
       for(let k=0;k<3;k++){
@@ -144,7 +201,11 @@
             const y=r*(.26*Math.sin(th)+.17*Math.cos(4*x+phase-1.3*t)+.13*f);
             const depth=.44*r*Math.cos(th);
             const scale=.92/(1.-depth*.2);
-            ctx.lineTo(x*scale,y*scale);
+            const u=x*scale, v=y*scale;
+            if(!wake){ctx.lineTo(u,v);continue}
+            const dx=u-cx,dy=v-cy;
+            const eddy=wake*(1-x*x)*Math.exp(-4.5*(dx*dx+dy*dy));
+            ctx.lineTo(u+eddy*(.68*dy+.24*dx),v+eddy*(-.68*dx+.24*dy));
           }
           ctx.stroke();
         }
@@ -162,34 +223,45 @@
     const dt=previous?Math.min(.085,(now-previous)/1000):0;
     previous=now;
     if(resize){
-      const size=Math.max(1,Math.min(840,Math.round(button.getBoundingClientRect().width*Math.min(2,devicePixelRatio))));
+      const size=Math.max(1,Math.min(840,Math.round(glass.getBoundingClientRect().width*Math.min(2,devicePixelRatio))));
       canvas.width=size;canvas.height=Math.round(size*542/548);resize=false;
     }
     if(moving){
+      stir(dt);
       power+=((document.body.classList.contains('speaking')?1:0)-power)*(1.-Math.exp(-dt*3.5));
       t+=dt*(.72+.20*power);
     }
     render(t,power);refresh();
   }
-  function enabled(on){
-    moving=on;previous=0;
-    button.classList.toggle('still',!moving);
-    button.setAttribute('aria-label',button.title=moving?'Pause orb animation':'Play orb animation');
-    button.querySelector('use').setAttribute('href',moving?'#pause':'#play');
-    if(!on){cancelAnimationFrame(frame);frame=0}
+  function syncMotion(){
+    quiet.parentElement.hidden=reduced.matches;
+    moving=!reduced.matches && !quiet.checked;
+    glass.classList.toggle('still',!moving);
+    reset();
+    if(!moving){
+      cancelAnimationFrame(frame);
+      frame=0;
+      resize=true;
+    }
     refresh();
   }
   function initialize(){
     try{render=makeGlass()}catch{render=null}
     if(!render)render=streamers();
-    if(!render){button.hidden=true;return}
-    resize=true;enabled(moving);
+    if(!render){canvas.hidden=true;return}
+    resize=true;
+    syncMotion();
   }
-  new ResizeObserver(()=>{resize=true;refresh()}).observe(button);
-  new IntersectionObserver(([item])=>{inView=item.isIntersecting;previous=0;refresh()}).observe(button);
-  document.addEventListener('visibilitychange',()=>{previous=0;refresh()});
-  button.onclick=()=>enabled(!moving);
-  reduced.addEventListener('change',()=>enabled(!reduced.matches));
+  new ResizeObserver(()=>{resize=true;refresh()}).observe(glass);
+  new IntersectionObserver(([item])=>{
+    inView=item.isIntersecting;
+    reset();
+    refresh();
+  }).observe(glass);
+  document.addEventListener('visibilitychange',()=>{reset();refresh()});
+  quiet.addEventListener('change',syncMotion);
+  reduced.addEventListener('change',syncMotion);
+  syncMotion();
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();render=null;canvas.style.visibility='hidden'});
   canvas.addEventListener('webglcontextrestored',()=>{canvas.style.visibility='';initialize()});
   if(image.complete&&image.naturalWidth)initialize();else image.addEventListener('load',initialize,{once:true});
@@ -242,8 +314,7 @@
       button.classList.toggle('playing',on);
       button.setAttribute('aria-label',(on?'Pause ':'Play ')+(i?'Ava':'Jarvis')+' voice sample');
       use.setAttribute('href',on?'#pause':'#play');
-      if(!clock)button.querySelector('.trackname').textContent=on?'Pause':'Hear Jarvis';
-      else clock.textContent='0:'+String(Math.floor(time||length)).padStart(2,'0');
+      clock.textContent='0:'+String(Math.floor(time||length)).padStart(2,'0');
       bars.forEach((bar,j)=>bar.classList.toggle('played',j/bars.length<time/length));
     });
   }
