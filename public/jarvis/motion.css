@@ -133,7 +133,7 @@
 #industries button, .jobtabs button { overflow:hidden; }
 .steps li.jm-lit::after { animation-delay: var(--jm-delay, 0ms); }
 
-/* The glass and audio controls retain their original sizes and hit areas. */
+/* Voice samples also illuminate the glass. */
 .listen .play { position: relative; }
 .voice-light {
   position: absolute;
@@ -187,7 +187,6 @@
   box-shadow:0 0 0 1px #fff3 inset,0 10px 34px #fc7d852f;
 }
 #afterglow .actions>.primary:hover { box-shadow:0 1px 30px #ff926866, 0 0 60px #d885fa42; }
-#afterglow .night-player .play { background:#141126ab; }
 #afterglow .jm-scroll { font-weight:500; color:#fffbf7; }
 #afterglow .jm-scroll svg { width:19px; height:22px; }
 .jb-story, .jb-sky { display:none; }
@@ -200,7 +199,6 @@
   position:absolute; width:174%; height:174%; left:-37%; top:-37%; border-radius:0;
   mix-blend-mode:screen; pointer-events:none;
 }
-.glass > span { z-index:2; }
 .glass.still .jb-orbits { visibility:hidden; }
 #afterglow .glass { isolation:isolate; }
 .jb-shell { position:relative; }
@@ -321,8 +319,6 @@
   #afterglow .night-copy p { max-width:29em; margin-inline:auto; font-size:clamp(17px,2.2vw,26px); line-height:1.43; text-wrap:balance; }
   #afterglow .actions { margin-top:clamp(20px,2.05svh,38px); justify-content:center; gap:clamp(24px,3.35vw,40px); }
   #afterglow .actions .btn { font-size:clamp(15px,1.85vw,21px); }
-  #afterglow .night-player { font-size:clamp(14px,1.74vw,20px); gap:12px; }
-  #afterglow .night-player .waveform { display:flex; }
   #afterglow .scenery { width:var(--scene); top:auto; bottom:calc(-1 * var(--cut)); left:50%; transform:translateX(-24.77%); mask-image:none; }
   #afterglow .jb-basin { mask-image:linear-gradient(transparent,#000 15%); }
   /* Extend only the unlit left edge on squarer screens. */
@@ -390,7 +386,6 @@
   #afterglow .overline { font-size:clamp(11px,1.12vw,18px); }
   #afterglow .actions { gap:clamp(24px,2.5vw,45px); }
   #afterglow .actions .btn { font-size:clamp(15px,1.4vw,24px); }
-  #afterglow .night-player { font-size:clamp(14px,1.29vw,21px); }
 }
 @media (min-width:740px) and (min-aspect-ratio:9/10) and (max-aspect-ratio:4/3) and (max-height:900px) {
   #afterglow { --jb-start:calc(var(--nav) + 14px); --jb-gap:26px; }

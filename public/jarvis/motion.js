@@ -276,8 +276,7 @@
     const light = document.createElement('i');
     light.className = 'voice-light';
     light.setAttribute('aria-hidden', 'true');
-    if (node === glass) glass.insertBefore(light, glass.querySelector('span'));
-    else node.append(light);
+    node.append(light);
     const track = node === glass ? -1 : Number(node.closest('[data-track]').dataset.track);
     targets.set(node, {light, track, visible: false});
     observer.observe(node);
@@ -387,9 +386,7 @@
     const amplitude=1+(scale-1)*glide+surge*(centered ? .42 : .58);
     const x=dx*glide, y=dy*glide+surge*view*(centered?-.052:.068);
     glass.style.transform=p?'translate(-50%,-50%) translate3d('+snap(x)+'px,'+snap(y)+'px,0) scale('+snap(amplitude)+') rotate('+snap(spin)+'deg)':'';
-    // Keep the original control upright and large enough to tap as the sphere recedes.
-    const control=glass.querySelector('span');
-    if(control)control.style.transform=p?'rotate('+(-spin)+'deg) scale('+snap(Math.min(2.8,1/amplitude))+')':'';
+    glass.dataset.spin=snap(spin);
     glass.dataset.travel=snap(glide);
     const dissolve=fraction(p,0,.169);
     scenery.style.setProperty('--jb-light',snap(1-dissolve));
