@@ -30,7 +30,7 @@ The OIOS marketing website. Next.js 16 (App Router) · React 19 · TypeScript 5.
 - `OIOS_TEST_URL=http://127.0.0.1:PORT npx playwright test tests/pages`, against `npx next start -p PORT`.
 - A real post to the live form emails the team and needs his yes each time. Never run `tests/api` against a preview or the live site.
 - Wait for the Vercel preview status before a merge, or production may not deploy.
-- Pictures are cached for a year, so a changed one needs a new file name.
+- JPG, PNG, GIF, ICO and SVG files are cached for a year (`vercel.json`), so a changed one needs a new file name.
 
 ## Brand & copy
 This is customer-facing OIOS surface — follow brand-voice + anti-AI-tells rules from the global CLAUDE.md before editing any visible copy. Never reference pricing numbers; tier names are capability levels only.
