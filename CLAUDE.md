@@ -19,5 +19,18 @@ The OIOS marketing website. Next.js 16 (App Router) · React 19 · TypeScript 5.
 - Every API route must keep its rate limiting + input sanitization (`src/lib/`).
 - `next.config.ts` whitelists remote image hosts (unsplash, videos.getoios.com, `*.r2.dev`, R2). New external image sources must be added there or `next/image` will throw.
 
+## Wes's decisions
+- A merge to `main` deploys the public site. Open a pull request, and merge only on his yes for that slice.
+- Keep his name off public pages (12 Nov 2026: "remove my name").
+- No 3D hero (he turned one down on 15 Nov 2026). No Day 1-7 install checklist and no month-to-month terms on the page.
+- The company name is "Omnia AI Intelligence" (27 Oct 2026). The mark is the Omnia icon of brand kit v5.
+- Pictures: natural light, a real room, a person who is present but not the subject. Write the prompts and hand them to him: he makes the pictures himself unless he asks.
+
+## Testing traps
+- `OIOS_TEST_URL=http://127.0.0.1:PORT npx playwright test tests/pages`, against `npx next start -p PORT`.
+- A real post to the live form emails the team and needs his yes each time. Never run `tests/api` against a preview or the live site.
+- Wait for the Vercel preview status before a merge, or production may not deploy.
+- JPG, PNG, GIF, ICO and SVG files are cached for a year (`vercel.json`), so a changed one needs a new file name.
+
 ## Brand & copy
 This is customer-facing OIOS surface — follow brand-voice + anti-AI-tells rules from the global CLAUDE.md before editing any visible copy. Never reference pricing numbers; tier names are capability levels only.
